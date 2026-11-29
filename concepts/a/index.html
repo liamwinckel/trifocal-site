@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concept A, Screening Room | Trifocal Media</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#0b0a09;--ink:#f4f1ec;--mute:#9a948b;--line:rgba(244,241,236,.14);--rec:#ff4a2b;--gut:clamp(20px,5.5vw,80px)}
+*{box-sizing:border-box}html,body{margin:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 "Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.mono{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.02em}
+.wrap{width:min(100% - 2*var(--gut),1360px);margin-inline:auto}
+.disp{font-family:"Archivo";font-variation-settings:"wdth" 118;font-weight:600;letter-spacing:-.045em;line-height:.9}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding:20px var(--gut);display:flex;align-items:center;gap:24px;mix-blend-mode:difference;color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font:600 17px/1 "Archivo";font-variation-settings:"wdth" 112}
+.logo svg{width:30px;fill:currentColor}
+.nav .links{margin-left:auto;display:flex;gap:26px;font-size:15px}
+.nav .cta{border:1px solid currentColor;border-radius:99px;padding:11px 18px;font-size:15px}
+@media(max-width:820px){.nav .links{display:none}.nav .cta{margin-left:auto}}
+.hud{position:fixed;z-index:50;left:var(--gut);right:var(--gut);bottom:18px;display:flex;align-items:center;gap:14px;color:var(--mute);mix-blend-mode:difference}
+.hud .bar{flex:1;height:1px;background:rgba(255,255,255,.2);position:relative}
+.hud .bar i{position:absolute;inset:0 auto 0 0;width:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.hud .dot{width:8px;height:8px;border-radius:50%;background:var(--rec);animation:blink 1.4s steps(1) infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* 1 hero: the reel shrinks into a frame */
+.hero{height:100vh;position:relative;overflow:hidden}
+.frame{position:absolute;inset:0;clip-path:inset(0% 0% 0% 0% round 0px);will-change:clip-path}
+.frame video,.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1) 40%,rgba(0,0,0,.65))}
+.frame .tall{display:none}
+@media(max-aspect-ratio:4/5){.frame .wide{display:none}.frame .tall{display:block}}
+.hero h1{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;font-size:clamp(56px,13.5vw,230px);pointer-events:none;z-index:2}
+.hero h1 span{display:block;will-change:transform}
+.hero .sub{position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:64px;max-width:440px;color:rgba(244,241,236,.88)}
+.hero .sub b{color:#fff;font-weight:600}
+.hero .after{position:absolute;inset:auto 0 9vh;text-align:center;z-index:2;opacity:0}
+.hero .after p{margin:10px auto 0;max-width:46ch;color:var(--mute)}
+
+/* 2 statement */
+.statement{padding:22vh 0}
+.statement p{font:600 clamp(30px,4.6vw,74px)/1.05 "Archivo";font-variation-settings:"wdth" 108;letter-spacing:-.035em;margin:0;max-width:20ch}
+.statement .w{opacity:.14}
+.statement .lab{margin-bottom:36px;color:var(--rec)}
+
+/* 3 departments: horizontal */
+.depts{height:100vh;overflow:hidden;position:relative}
+.depts .head{position:absolute;top:13vh;left:var(--gut);z-index:2}
+.depts .head h2{font-size:clamp(40px,6vw,96px);margin:10px 0 0}
+.track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:flex-end;gap:3vw;padding:0 var(--gut) 11vh;padding-left:calc(var(--gut) + 38vw);will-change:transform}
+.panel{flex:0 0 auto;width:min(44vw,620px);display:grid;gap:16px}
+.panel .media{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#1a1816}
+.panel .media img,.panel .media video{position:absolute;inset:0;width:118%;max-width:none;height:100%;object-fit:cover;left:-9%}
+.panel .row{display:flex;align-items:baseline;gap:18px}
+.panel .n{color:var(--rec)}
+.panel h3{margin:0;font:600 clamp(28px,3vw,46px)/1 "Archivo";font-variation-settings:"wdth" 112;letter-spacing:-.03em}
+.panel p{margin:0;color:var(--mute);max-width:46ch}
+@media(max-width:820px){.track{padding-left:var(--gut);align-items:center;padding-top:30vh}.panel{width:82vw}.depts .head{top:12vh}}
+
+/* 4 work columns */
+.work{padding:18vh 0 10vh;overflow:hidden}
+.work .top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:8vh}
+.work h2{font-size:clamp(44px,7vw,120px);margin:0}
+.work .top p{max-width:34ch;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw;padding-top:6vh}
+.col{display:grid;gap:1.6vw;align-content:start}
+.col:nth-child(2){margin-top:18vh}.col:nth-child(4){margin-top:10vh}
+.reel{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#1a1816}
+.reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel video{opacity:0;transition:opacity .3s}
+.reel img{transition:transform .6s}.reel:hover img{transform:scale(1.04)}
+.reel .cap{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.reel .cap .mono{opacity:.8;font-weight:500}
+@media(max-width:820px){.cols{grid-template-columns:1fr 1fr}.col:nth-child(n+3){display:none}.work .top{display:block}}
+
+/* 5 process: pinned with steps */
+.process{padding:12vh 0}
+.process .grid{display:grid;grid-template-columns:5fr 7fr;gap:6vw}
+.process .stick{position:sticky;top:18vh;align-self:start}
+.process h2{font-size:clamp(40px,5.4vw,88px);margin:12px 0 0}
+.step{padding:7vh 0;border-top:1px solid var(--line);display:grid;grid-template-columns:90px 1fr;gap:16px}
+.step .mono{color:var(--rec);padding-top:12px}
+.step h3{margin:0 0 10px;font:600 clamp(26px,2.6vw,40px)/1 "Archivo";font-variation-settings:"wdth" 110;letter-spacing:-.025em}
+.step p{margin:0;color:var(--mute);max-width:44ch}
+@media(max-width:820px){.process .grid{grid-template-columns:1fr}.process .stick{position:static}.step{grid-template-columns:1fr}}
+
+/* 6 marquee */
+.clients{padding:10vh 0;overflow:hidden;border-block:1px solid var(--line)}
+.mq{display:flex;white-space:nowrap;font:600 clamp(40px,6.5vw,110px)/1.1 "Archivo";font-variation-settings:"wdth" 112;letter-spacing:-.04em}
+.mq span{padding-right:.6em}
+.mq span:nth-child(even){color:transparent;-webkit-text-stroke:1.2px rgba(244,241,236,.55)}
+.clients .lab{margin:0 var(--gut) 4vh;color:var(--mute)}
+
+/* 7 close */
+.close{height:100vh;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center}
+.close .blob{position:absolute;width:60px;height:60px;border-radius:50%;background:var(--rec);left:50%;top:50%;translate:-50% -50%;will-change:transform}
+.close .inner{position:relative;z-index:2;padding:0 var(--gut)}
+.close h2{font-size:clamp(52px,10vw,180px);margin:0}
+.close p{margin:24px auto 36px;max-width:40ch;font-size:19px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#0b0a09;border-radius:99px;padding:18px 28px;font-weight:600;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+footer{padding:28px var(--gut) 64px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:var(--mute);font-size:14px}
+
+@media(prefers-reduced-motion:reduce){.hud .dot{animation:none}.statement .w{opacity:1}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#"><svg viewBox="44 70 212 180" aria-hidden="true"><path d="M48 75h204l-20 43h-87v127h-45V118H48z"/><path d="M158 132h72l-18 33h-9v80h-45z"/></svg>Trifocal</a>
+  <nav class="links"><a href="#depts">Departments</a><a href="#work">Work</a><a href="#process">Process</a></nav>
+  <a class="cta" href="/consultation/">Book a call</a>
+</header>
+<div class="hud" aria-hidden="true"><span class="dot"></span><span class="mono tc">00:00:00:00</span><span class="bar"><i></i></span><span class="mono ch">01 / Reel</span></div>
+
+<main>
+<section class="hero" data-ch="Reel">
+  <div class="frame">
+    <video class="wide" src="/assets/media/reel-wide.mp4" poster="/assets/media/reel-wide.jpg" muted loop playsinline autoplay></video>
+    <video class="tall" src="/assets/media/reel-tall.mp4" poster="/assets/media/reel-tall.jpg" muted loop playsinline autoplay></video>
+  </div>
+  <h1 class="disp"><span class="l1">Make it.</span><span class="l2">Post it.</span><span class="l3">Grow it.</span></h1>
+  <p class="sub"><b>Trifocal is an Ottawa marketing house.</b> Video, design, social, ads, websites and automation, run by one team for businesses across North America.</p>
+  <div class="after"><span class="mono" style="color:var(--rec)">Since 2018</span><p>We started behind the camera. Now we run everything that happens after the edit.</p></div>
+</section>
+
+<section class="statement" data-ch="Why"><div class="wrap">
+  <div class="mono lab">The problem</div>
+  <p class="split">Most businesses hire a videographer, a social media manager, an ad agency and a web developer, then spend their week getting them to talk. We’re all four, plus the automation that keeps it running.</p>
+</div></section>
+
+<section class="depts" id="depts" data-ch="Departments">
+  <div class="head"><div class="mono" style="color:var(--rec)">Six departments</div><h2 class="disp">One house.</h2></div>
+  <div class="track">
+    <article class="panel"><div class="media"><video src="/assets/media/99eb98d7-preview.mp4" poster="/assets/media/99eb98d7.jpg" muted loop playsinline autoplay></video></div><div class="row"><span class="mono n">01</span><h3>Production</h3></div><p>Brand films, ads and reels, shot in 4K with drones and stabilizers, cut for every platform.</p></article>
+    <article class="panel"><div class="media"><img src="/assets/media/realty-cheque.jpg" alt=""></div><div class="row"><span class="mono n">02</span><h3>Design</h3></div><p>Logos, brand kits, social templates and print, so everything looks like it came from one place.</p></article>
+    <article class="panel"><div class="media"><video src="/assets/media/f05ef31c-preview.mp4" poster="/assets/media/f05ef31c.jpg" muted loop playsinline autoplay></video></div><div class="row"><span class="mono n">03</span><h3>Social</h3></div><p>We plan, post and reply to comments on your accounts, and report what grew every month.</p></article>
+    <article class="panel"><div class="media"><video src="/assets/media/200c955c-preview.mp4" poster="/assets/media/200c955c.jpg" muted loop playsinline autoplay></video></div><div class="row"><span class="mono n">04</span><h3>Ads and marketing</h3></div><p>Paid social, search, SEO and email campaigns, measured and adjusted every month.</p></article>
+    <article class="panel"><div class="media"><video src="/assets/media/14fc2fe8-preview.mp4" poster="/assets/media/14fc2fe8.jpg" muted loop playsinline autoplay></video></div><div class="row"><span class="mono n">05</span><h3>Websites</h3></div><p>Fast custom sites, built, hosted and kept running, with an AI assistant that books leads.</p></article>
+    <article class="panel"><div class="media"><video src="/assets/media/37d40b8d-preview.mp4" poster="/assets/media/37d40b8d.jpg" muted loop playsinline autoplay></video></div><div class="row"><span class="mono n">06</span><h3>Automation</h3></div><p>AI that answers emails, sorts paperwork and posts on schedule, so your week has fewer chores.</p></article>
+  </div>
+</section>
+
+<section class="work" id="work" data-ch="Work"><div class="wrap">
+  <div class="top"><h2 class="disp">The work moves.</h2><p>Vertical reels and ads for barbers, BBQ crews, race teams and restoration firms. Hover a reel to play it.</p></div>
+  <div class="cols">
+    <div class="col" data-speed="-8">
+      <a class="reel" href="/our-work/"><img src="/assets/media/f05ef31c.jpg" alt=""><span class="cap">Capital Barber Shop<span class="mono">0:30</span></span></a>
+      <a class="reel" href="/our-work/"><img src="/assets/media/ac870aaa.jpg" alt=""><span class="cap">Race day<span class="mono">0:53</span></span></a>
+    </div>
+    <div class="col" data-speed="-18">
+      <a class="reel" href="/our-work/"><img src="/assets/media/4f3fcfde.jpg" alt=""><span class="cap">Canadian BBQ Boys<span class="mono">0:30</span></span></a>
+      <a class="reel" href="/our-work/"><img src="/assets/media/055b96c2.jpg" alt=""><span class="cap">Cocktail reel<span class="mono">0:24</span></span></a>
+    </div>
+    <div class="col" data-speed="-14">
+      <a class="reel" href="/our-work/"><img src="/assets/media/5e4bee64.jpg" alt=""><span class="cap">Twilight Technologies<span class="mono">1:27</span></span></a>
+      <a class="reel" href="/our-work/"><img src="/assets/media/200c955c.jpg" alt=""><span class="cap">Canadian BBQ Boys<span class="mono">0:36</span></span></a>
+    </div>
+    <div class="col" data-speed="-24">
+      <a class="reel" href="/our-work/"><img src="/assets/media/e3db6bb8.jpg" alt=""><span class="cap">Book trailer<span class="mono">0:26</span></span></a>
+      <a class="reel" href="/our-work/"><img src="/assets/media/f05ef31c.jpg" alt=""><span class="cap">Capital Barber Shop<span class="mono">0:30</span></span></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="process" id="process" data-ch="Process"><div class="wrap grid">
+  <div class="stick"><div class="mono" style="color:var(--rec)">How it runs</div><h2 class="disp">From first frame to first sale.</h2></div>
+  <div>
+    <div class="step"><span class="mono">01</span><div><h3>Plan</h3><p>One call to agree what you sell, who buys it and where they spend their time. Then a written plan for content, channels and site.</p></div></div>
+    <div class="step"><span class="mono">02</span><div><h3>Make</h3><p>We shoot, edit and design the content in one go, so a single shoot fills a month of posts and ads.</p></div></div>
+    <div class="step"><span class="mono">03</span><div><h3>Launch</h3><p>Posts go out on schedule, ads go live, and the website catches the people they send.</p></div></div>
+    <div class="step"><span class="mono">04</span><div><h3>Grow</h3><p>Every month we read the numbers, cut what isn’t working and put more behind what is.</p></div></div>
+  </div>
+</div></section>
+
+<section class="clients" data-ch="Clients">
+  <div class="mono lab">Clients include</div>
+  <div class="mq" data-dir="1"><span>Pearson Education</span><span>CHEO</span><span>Ontario Telemedicine Network</span><span>Fulford Academy</span><span>Twilight Technologies</span><span>J. J. McCullough</span></div>
+  <div class="mq" data-dir="-1"><span>Glam Detailing</span><span>Canadian BBQ Boys</span><span>Capital Barber Shop</span><span>Phoenix Drones</span><span>Dynasty Trades in 5</span><span>Grad Concepts</span></div>
+</section>
+
+<section class="close" data-ch="Start">
+  <div class="blob"></div>
+  <div class="inner"><div class="mono">Free 30-minute call</div><h2 class="disp">Let’s make it.</h2><p>Tell us what you sell and where it needs to show up. We’ll come back with a plan for all of it.</p><a class="btn" href="/consultation/">Book a free call →</a></div>
+</section>
+</main>
+<footer><span>© 2026 Trifocal Media · Ottawa, Canada</span><span>support@trifocalmedia.com · 613-434-0590</span><a href="/concepts/">← All concepts</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mobile = matchMedia("(max-width: 820px)").matches;
+
+  if (!reduce) {
+    const lenis = new Lenis({ lerp: 0.09 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+      const t = document.querySelector(a.getAttribute("href")); if (t) { e.preventDefault(); lenis.scrollTo(t); }
+    }));
+  }
+
+  /* HUD: progress, timecode, chapter */
+  const bar = document.querySelector(".hud i"), tc = document.querySelector(".tc"), ch = document.querySelector(".ch");
+  const pad = n => String(Math.floor(n)).padStart(2, "0");
+  ScrollTrigger.create({ start: 0, end: "max", onUpdate: s => {
+    bar.style.transform = `scaleX(${s.progress})`;
+    const secs = s.progress * 90; tc.textContent = `00:01:${pad(secs)}:${pad((secs % 1) * 24)}`;
+  }});
+  document.querySelectorAll("[data-ch]").forEach((sec, i) => ScrollTrigger.create({
+    trigger: sec, start: "top 50%", end: "bottom 50%",
+    onToggle: s => s.isActive && (ch.textContent = `${pad(i + 1)} / ${sec.dataset.ch}`)
+  }));
+
+  if (reduce) return;
+
+  /* 1 the reel shrinks into a frame while the headline splits */
+  const hero = gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "+=140%", scrub: true, pin: true } });
+  hero.to(".frame", { clipPath: mobile ? "inset(22% 8% 30% 8% round 18px)" : "inset(20% 22% 24% 22% round 24px)", ease: "none" }, 0)
+      .to(".frame video", { scale: 1.12, ease: "none" }, 0)
+      .to(".l1", { xPercent: -60, opacity: 0, ease: "none" }, 0)
+      .to(".l2", { scale: .5, opacity: 0, ease: "none" }, 0)
+      .to(".l3", { xPercent: 60, opacity: 0, ease: "none" }, 0)
+      .to(".hero .sub", { y: -60, opacity: 0, ease: "none" }, 0)
+      .to(".hero .after", { opacity: 1, ease: "none" }, .55);
+
+  /* 2 words light up as they pass */
+  const p = document.querySelector(".split");
+  p.innerHTML = p.textContent.split(" ").map(w => `<span class="w">${w}</span>`).join(" ");
+  gsap.to(".statement .w", { opacity: 1, stagger: .05, ease: "none",
+    scrollTrigger: { trigger: ".statement", start: "top 70%", end: "bottom 60%", scrub: true } });
+
+  /* 3 departments slide sideways; the pictures drift inside their frames */
+  const track = document.querySelector(".track");
+  const dist = () => track.scrollWidth - innerWidth;
+  const side = gsap.to(track, { x: () => -dist(), ease: "none",
+    scrollTrigger: { trigger: ".depts", start: "top top", end: () => "+=" + dist(), scrub: true, pin: true, invalidateOnRefresh: true } });
+  gsap.utils.toArray(".panel .media > *").forEach(m => gsap.fromTo(m, { xPercent: -6 }, { xPercent: 6, ease: "none",
+    scrollTrigger: { trigger: m.closest(".panel"), containerAnimation: side, start: "left right", end: "right left", scrub: true } }));
+  gsap.to(".depts .head", { x: -80, opacity: .25, ease: "none",
+    scrollTrigger: { trigger: ".depts", start: "top top", end: () => "+=" + dist() * .4, scrub: true } });
+
+  /* 4 columns move at different speeds */
+  gsap.utils.toArray(".col").forEach(c => gsap.to(c, { yPercent: +c.dataset.speed, ease: "none",
+    scrollTrigger: { trigger: ".work", start: "top bottom", end: "bottom top", scrub: true } }));
+  document.querySelectorAll(".reel").forEach(r => {
+    const img = r.querySelector("img"), id = img.src.split("/").pop().replace(".jpg", "");
+    let v;
+    r.addEventListener("pointerenter", () => {
+      if (!v) { v = Object.assign(document.createElement("video"), { src: `/assets/media/${id}-preview.mp4`, muted: true, loop: true, playsInline: true }); r.insertBefore(v, r.querySelector(".cap")); }
+      v.style.opacity = 1; v.play();
+    });
+    r.addEventListener("pointerleave", () => { if (v) { v.pause(); v.style.opacity = 0; } });
+  });
+
+  /* 6 marquees run on their own and speed up with the scroll */
+  document.querySelectorAll(".mq").forEach(row => {
+    row.innerHTML += row.innerHTML;
+    const dir = +row.dataset.dir;
+    const loop = gsap.fromTo(row, { xPercent: dir > 0 ? 0 : -50 }, { xPercent: dir > 0 ? -50 : 0, duration: 38, ease: "none", repeat: -1 });
+    ScrollTrigger.create({ trigger: ".clients", start: "top bottom", end: "bottom top",
+      onUpdate: s => gsap.to(loop, { timeScale: 1 + Math.min(Math.abs(s.getVelocity()) / 300, 5), duration: .2, overwrite: true,
+        onComplete: () => gsap.to(loop, { timeScale: 1, duration: 1 }) }) });
+  });
+
+  /* 7 the red dot grows until it is the whole screen */
+  gsap.fromTo(".close .blob", { scale: 0 }, { scale: () => Math.hypot(innerWidth, innerHeight) / 60 * 1.05, ease: "none",
+    scrollTrigger: { trigger: ".close", start: "top 90%", end: "top top", scrub: true, invalidateOnRefresh: true } });
+  gsap.from(".close .inner > *", { y: 50, opacity: 0, stagger: .08, ease: "none",
+    scrollTrigger: { trigger: ".close", start: "top 40%", end: "top top", scrub: true } });
+})();
+</script>
+</body>
+</html>
