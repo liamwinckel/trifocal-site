@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour &amp; Pine Realty | Demo site by Trifocal Media</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4f1ea;--ink:#1c2a26;--mute:#6d756f;--acc:#2f6f5e;--sand:#e6dfd1;--line:rgba(28,42,38,.14)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+.demo{background:var(--ink);color:#f4f1ea;text-align:center;font-size:12px;padding:6px}
+.demo a{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:30px;padding:18px 5vw;background:rgba(244,241,234,.85);backdrop-filter:blur(10px)}
+.brand{font:500 22px/1 Fraunces;letter-spacing:-.01em}
+.brand i{color:var(--acc)}
+header nav{display:flex;gap:26px;font-size:14px;color:var(--mute);margin-left:auto}
+header .cta{border:1px solid var(--ink);border-radius:99px;padding:10px 18px;font-size:14px;font-weight:500}
+@media(max-width:760px){header nav{display:none}header .cta{margin-left:auto}}
+
+.hero{padding:7vh 5vw 4vh;display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:end}
+.hero h1{margin:0;font:300 clamp(52px,7.2vw,112px)/.95 Fraunces;letter-spacing:-.035em}
+.hero h1 em{font-style:italic;color:var(--acc)}
+.hero p{color:var(--mute);max-width:40ch;margin:24px 0 0}
+.search{margin-top:30px;display:flex;background:#fff;border-radius:99px;padding:6px;box-shadow:0 20px 40px rgba(28,42,38,.08);max-width:520px}
+.search input{flex:1;border:0;background:none;padding:12px 18px;outline:none;min-width:0}
+.search button{border:0;background:var(--acc);color:#fff;border-radius:99px;padding:12px 22px;font-weight:600;cursor:pointer}
+.scene{aspect-ratio:4/5;border-radius:220px 220px 24px 24px;overflow:hidden;position:relative;background:linear-gradient(#cfe0e6,#f4e5cf 70%)}
+.scene .sun{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:#f7b267;left:55%;top:16%;animation:sun 9s ease-in-out infinite alternate}
+@keyframes sun{to{transform:translateY(30px)}}
+.scene .hill{position:absolute;left:-10%;right:-10%;border-radius:50%}
+.scene .h1{bottom:-30%;height:70%;background:#7f9c86}.scene .h2{bottom:-42%;height:70%;background:#4d7a66;left:20%}
+.scene .house{position:absolute;left:22%;bottom:16%;width:38%;aspect-ratio:1;background:#f4f1ea;box-shadow:inset 0 -14px 0 #e6dfd1}
+.scene .house::before{content:"";position:absolute;left:-12%;right:-12%;bottom:100%;height:55%;background:var(--ink);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.scene .house::after{content:"";position:absolute;left:38%;width:24%;bottom:0;height:42%;background:var(--acc);border-radius:40px 40px 0 0}
+.scene .tag{position:absolute;right:16px;bottom:16px;background:#fff;border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.scene .tag b{display:block;font:500 20px Fraunces}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.scene{max-height:60vh;aspect-ratio:auto;height:52vh}}
+
+section{padding:10vh 5vw}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+h2{margin:0;font:300 clamp(40px,5vw,72px)/1 Fraunces;letter-spacing:-.03em}
+h2 em{color:var(--acc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:none;border-radius:99px;padding:9px 16px;cursor:pointer;transition:.2s}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.home{background:#fff;border-radius:20px;overflow:hidden;transition:transform .35s,box-shadow .35s,opacity .35s}
+.home:hover{transform:translateY(-6px);box-shadow:0 30px 50px rgba(28,42,38,.12)}
+.home.hide{display:none}
+.home .ph{aspect-ratio:4/3;position:relative}
+.home .ph::after{content:"";position:absolute;left:30%;bottom:18%;width:40%;height:44%;background:rgba(255,255,255,.85);clip-path:polygon(0 35%,50% 0,100% 35%,100% 100%,0 100%)}
+.home .b{padding:16px 18px 20px}
+.home .pr{font:500 26px Fraunces}
+.home .m{color:var(--mute);font-size:14px}
+.home .n{position:absolute;left:14px;top:14px;background:#fff;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600;z-index:1}
+@media(max-width:860px){.list{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.list{grid-template-columns:1fr}}
+
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:5vw;background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(24px,5vw,64px)}
+.calc h2{color:var(--bg)}
+.calc label{display:block;margin-bottom:22px;font-size:14px;color:#b9c3bd}
+.calc label b{float:right;color:#fff;font-weight:600}
+.calc input[type=range]{width:100%;accent-color:#9fd3bf;margin-top:10px}
+.out{display:grid;place-items:center;text-align:center;border:1px solid rgba(244,241,234,.2);border-radius:20px;padding:30px}
+.out .big{font:300 clamp(56px,7vw,96px)/1 Fraunces;color:#9fd3bf}
+.out small{color:#b9c3bd}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.reveal{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+footer{padding:6vh 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="demo">Demo site built by <a href="/" target="_top">Trifocal Media</a>. Harbour &amp; Pine is a made-up business.</div>
+<header><a class="brand" href="#">Harbour <i>&amp;</i> Pine</a><nav><a href="#homes">Homes</a><a href="#afford">Afford</a><a href="#">Sell</a></nav><a class="cta" href="#">Book a showing</a></header>
+
+<div class="hero">
+  <div>
+    <h1>Find the place you’ll <em>stay</em> a while.</h1>
+    <p>Homes across the capital region, with an agent who answers the phone. Search, save and book a showing in one place.</p>
+    <form class="search" onsubmit="return false"><input placeholder="Neighbourhood, street or postal code" aria-label="Search homes"><button>Search</button></form>
+  </div>
+  <div class="scene" aria-hidden="true"><div class="sun"></div><div class="hill h1"></div><div class="hill h2"></div><div class="house"></div><div class="tag">Just listed<b>3 bed · 2 bath</b></div></div>
+</div>
+
+<section id="homes">
+  <div class="head"><h2 class="reveal">Fresh <em>listings</em></h2><div class="chips" id="chips"><button class="on" data-f="all">All</button><button data-f="house">Houses</button><button data-f="condo">Condos</button><button data-f="town">Townhomes</button></div></div>
+  <div class="list" id="list"></div>
+</section>
+
+<section id="afford">
+  <div class="calc reveal">
+    <div>
+      <h2>What can you <em style="color:#9fd3bf">afford?</em></h2>
+      <p style="color:#b9c3bd;margin:16px 0 34px">Move the sliders. The payment updates as you go.</p>
+      <label>Home price <b id="pv"></b><input type="range" id="price" min="300000" max="1500000" step="10000" value="650000"></label>
+      <label>Down payment <b id="dv"></b><input type="range" id="down" min="5" max="40" step="1" value="10"></label>
+      <label>Interest rate <b id="rv"></b><input type="range" id="rate" min="2" max="8" step=".05" value="4.5"></label>
+    </div>
+    <div class="out"><div><small>Estimated monthly payment</small><div class="big" id="pay"></div><small>25-year amortization · estimate only</small></div></div>
+  </div>
+</section>
+
+<footer><span class="brand">Harbour &amp; Pine Realty</span><span>Demo brokerage · Listings shown are made up</span></footer>
+
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(r => io.observe(r));
+
+  const homes = [
+    ["house", "$849,000", "4 bed · 3 bath · quiet crescent", "#9db8a8"], ["condo", "$479,000", "2 bed · 2 bath · 14th floor", "#c9b79c"],
+    ["town", "$615,000", "3 bed · 2.5 bath · end unit", "#a7b7c9"], ["house", "$1,120,000", "5 bed · 4 bath · ravine lot", "#b7a99b"],
+    ["condo", "$389,000", "1 bed + den · near transit", "#9fb4b0"], ["town", "$559,000", "3 bed · 2 bath · new build", "#c7b0a8"]];
+  const list = document.getElementById("list");
+  homes.forEach(([t, p, m, c], i) => list.insertAdjacentHTML("beforeend",
+    `<a class="home reveal" data-t="${t}" href="#"><div class="ph" style="background:linear-gradient(160deg,${c},#f4e5cf)"><span class="n">${["New", "Open house Sat", "Price drop", "New", "Sold firm", "New build"][i]}</span></div><div class="b"><div class="pr">${p}</div><div class="m">${m}</div></div></a>`));
+  list.querySelectorAll(".reveal").forEach(r => io.observe(r));
+  document.querySelectorAll("#chips button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#chips button").forEach(x => x.classList.toggle("on", x === b));
+    list.querySelectorAll(".home").forEach(h => h.classList.toggle("hide", b.dataset.f !== "all" && h.dataset.t !== b.dataset.f));
+  });
+
+  const $ = id => document.getElementById(id), money = n => "$" + Math.round(n).toLocaleString("en-CA");
+  const calc = () => {
+    const P = +$("price").value, d = +$("down").value, r = +$("rate").value;
+    $("pv").textContent = money(P); $("dv").textContent = d + "%"; $("rv").textContent = r.toFixed(2) + "%";
+    const L = P * (1 - d / 100), j = Math.pow(1 + r / 200, 1 / 6) - 1, n = 300;   // Canadian semi-annual compounding
+    $("pay").textContent = money(L * j / (1 - Math.pow(1 + j, -n)));
+  };
+  ["price", "down", "rate"].forEach(id => $(id).oninput = calc); calc();
+
+  if (location.search.includes("tour")) {
+    document.querySelector(".demo").style.display = "none";
+    const se = document.scrollingElement, chips = [...document.querySelectorAll("#chips button")];
+    let k = 0;
+    const steps = [
+      () => se.scrollTo({ top: 0, behavior: "smooth" }),
+      () => se.scrollTo({ top: $("homes").offsetTop - 60, behavior: "smooth" }),
+      () => chips[2].click(), () => chips[0].click(),
+      () => se.scrollTo({ top: $("afford").offsetTop - 60, behavior: "smooth" }),
+      () => { let v = 650000; const t = setInterval(() => { v += 20000; $("price").value = v; calc(); if (v >= 950000) clearInterval(t); }, 60); },
+      () => { $("price").value = 650000; calc(); },
+    ];
+    setInterval(() => { steps[k % steps.length](); k++; }, 1700);
+  }
+})();
+</script>
+</body>
+</html>

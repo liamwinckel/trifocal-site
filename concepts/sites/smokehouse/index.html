@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Oak | Demo site by Trifocal Media</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<style>
+:root{--bg:#160d08;--ink:#fbeedd;--mute:#b59f88;--acc:#ff7a1a;--card:#22140c;--line:rgba(251,238,221,.14)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.demo{background:var(--acc);color:#160d08;text-align:center;font-size:12px;padding:6px;font-weight:600}
+.demo a{text-decoration:underline}
+header{position:absolute;left:0;right:0;z-index:3;display:flex;align-items:center;gap:24px;padding:20px 5vw}
+.brand{font:800 22px/1 "Bricolage Grotesque";letter-spacing:-.03em}
+.open{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-left:auto}
+.open i{width:8px;height:8px;border-radius:50%;background:#59d46b;box-shadow:0 0 0 4px rgba(89,212,107,.2)}
+.open.closed i{background:#e05a4a;box-shadow:0 0 0 4px rgba(224,90,74,.2)}
+header .cta{background:var(--ink);color:var(--bg);border-radius:99px;padding:10px 18px;font-weight:700;font-size:14px}
+
+.hero{position:relative;min-height:92vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:120px 5vw 80px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .glow{position:absolute;left:50%;bottom:-40%;width:120vmax;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.55),rgba(255,60,0,.15) 35%,transparent 60%);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.06);opacity:.85}}
+.hero h1{position:relative;margin:0;font:800 clamp(64px,13vw,210px)/.85 "Bricolage Grotesque";letter-spacing:-.06em}
+.hero h1 span{display:block;background:linear-gradient(180deg,#fff3e0,#ffb36b 70%,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{position:relative;max-width:40ch;margin:24px auto 0;color:var(--mute);font-size:19px}
+.hero .row{position:relative;display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.btn{border-radius:99px;padding:15px 26px;font-weight:700;border:0}
+.btn.fire{background:var(--acc);color:#160d08}.btn.ghost{border:1.5px solid var(--line);background:none}
+
+section{padding:12vh 5vw}
+h2{margin:0 0 30px;font:800 clamp(44px,6.4vw,96px)/.9 "Bricolage Grotesque";letter-spacing:-.05em}
+h2 em{font-style:normal;color:var(--acc)}
+.tabs{display:inline-flex;background:var(--card);border-radius:99px;padding:5px;margin-bottom:28px;position:relative}
+.tabs button{position:relative;z-index:1;border:0;background:none;padding:10px 22px;border-radius:99px;font-weight:600;transition:color .3s}
+.tabs button.on{color:#160d08}
+.tabs .pill{position:absolute;top:5px;bottom:5px;border-radius:99px;background:var(--acc);transition:left .35s cubic-bezier(.2,.8,.2,1),width .35s}
+.dishes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.dish{background:var(--card);border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center;animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
+.dish:nth-child(2){animation-delay:.05s}.dish:nth-child(3){animation-delay:.1s}.dish:nth-child(4){animation-delay:.15s}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}}
+.dish .em{width:64px;height:64px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 30% 30%,#5a2e14,#2a160b)}
+.dish h3{margin:0;font-size:20px;letter-spacing:-.02em}
+.dish p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.dish b{margin-left:auto;font-size:20px;color:var(--acc)}
+@media(max-width:760px){.dishes{grid-template-columns:1fr}}
+
+.res{display:grid;grid-template-columns:1fr 1fr;gap:5vw;background:linear-gradient(135deg,#2a170c,#3b1d0b);border-radius:32px;padding:clamp(24px,5vw,60px)}
+.field{margin-bottom:20px}
+.field span{display:block;font-size:13px;color:var(--mute);margin-bottom:8px}
+.step{display:flex;align-items:center;gap:18px}
+.step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;font-size:20px}
+.step b{font-size:34px;min-width:40px;text-align:center}
+.times{display:flex;gap:8px;flex-wrap:wrap}
+.times button{border:1.5px solid var(--line);background:none;border-radius:12px;padding:10px 14px;font-weight:600}
+.times button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ticket{background:var(--ink);color:#160d08;border-radius:22px;padding:26px;position:relative;align-self:center}
+.ticket::before,.ticket::after{content:"";position:absolute;top:58%;width:26px;height:26px;border-radius:50%;background:#33190b}
+.ticket::before{left:-13px}.ticket::after{right:-13px}
+.ticket small{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:11px;color:#8a6a50}
+.ticket .big{font:800 44px/1 "Bricolage Grotesque";letter-spacing:-.04em;margin:8px 0 18px}
+.ticket hr{border:0;border-top:2px dashed #d9c5ad;margin:18px 0}
+.ticket button{width:100%;background:#160d08;color:var(--ink);border:0;border-radius:14px;padding:15px;font-weight:700}
+.ticket.ok button{background:#2d8a3e}
+@media(max-width:760px){.res{grid-template-columns:1fr}}
+footer{padding:8vh 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<div class="demo">Demo site built by <a href="/" target="_top">Trifocal Media</a>. Ember &amp; Oak is a made-up restaurant.</div>
+<header><a class="brand" href="#">Ember &amp; Oak</a><span class="open" id="open"><i></i><span></span></span><a class="cta" href="#reserve">Reserve</a></header>
+
+<div class="hero">
+  <div class="glow"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div>
+    <h1><span>Low &amp; slow.</span></h1>
+    <p>Brisket, ribs and smoked chicken off a wood fire that never goes out. Grab a table or order for pickup.</p>
+    <div class="row"><a class="btn fire" href="#reserve">Book a table</a><a class="btn ghost" href="#menu">See the menu</a></div>
+  </div>
+</div>
+
+<section id="menu">
+  <h2>Off the <em>pit</em></h2>
+  <div class="tabs" id="tabs"><span class="pill"></span><button class="on" data-k="meat">Meats</button><button data-k="sides">Sides</button><button data-k="drinks">Drinks</button></div>
+  <div class="dishes" id="dishes"></div>
+</section>
+
+<section id="reserve">
+  <div class="res">
+    <div>
+      <h2 style="font-size:clamp(40px,5vw,72px)">Save a <em>seat</em></h2>
+      <div class="field"><span>Party size</span><div class="step"><button id="minus" aria-label="Fewer people">−</button><b id="ppl">2</b><button id="plus" aria-label="More people">+</button></div></div>
+      <div class="field"><span>Tonight</span><div class="times" id="times"></div></div>
+    </div>
+    <div class="ticket" id="ticket"><small>Your table</small><div class="big" id="tk">2 people</div><small>Time</small><div style="font-weight:700;font-size:20px" id="tt">Pick a time</div><hr><button id="hold">Hold my table</button></div>
+  </div>
+</section>
+
+<footer><span>Ember &amp; Oak · demo smokehouse</span><span>Open Wed to Sun, 4 to 10</span></footer>
+
+<script>
+(() => {
+  // embers drifting up
+  const c = document.getElementById("embers"), x = c.getContext("2d");
+  let W, H, P = [];
+  const size = () => { W = c.width = c.offsetWidth * devicePixelRatio; H = c.height = c.offsetHeight * devicePixelRatio; };
+  size(); addEventListener("resize", size);
+  for (let i = 0; i < 70; i++) P.push({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + .6, v: Math.random() * .0016 + .0006, w: Math.random() * 6 });
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tick = t => {
+    x.clearRect(0, 0, W, H);
+    for (const p of P) {
+      if (!still) { p.y -= p.v; if (p.y < -.05) { p.y = 1.05; p.x = Math.random(); } }
+      const px = (p.x + Math.sin(t / 900 + p.w) * .01) * W, py = p.y * H, a = Math.min(1, p.y * 1.4);
+      x.fillStyle = `rgba(255,${120 + p.w * 15 | 0},40,${a})`; x.beginPath(); x.arc(px, py, p.r * devicePixelRatio, 0, 7); x.fill();
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  // open now
+  const h = new Date().getHours(), d = new Date().getDay(), open = d >= 3 && h >= 16 && h < 22;
+  const o = document.getElementById("open"); o.classList.toggle("closed", !open); o.querySelector("span").textContent = open ? "Open now · until 10" : "Closed · opens Wed at 4";
+
+  // menu tabs
+  const M = {
+    meat: [["🥩", "Brisket", "14-hour post oak, by the half pound", "$19"], ["🍖", "Pork ribs", "Half rack, dry rub", "$24"], ["🍗", "Smoked chicken", "Half bird, white sauce", "$18"], ["🌭", "Jalapeño sausage", "House made, two links", "$12"]],
+    sides: [["🧀", "Mac & cheese", "Three cheeses, crumb top", "$7"], ["🫘", "Burnt-end beans", "Slow-cooked with brisket ends", "$7"], ["🥗", "Slaw", "Vinegar, no mayo", "$5"], ["🌽", "Street corn", "Lime, chili, cotija", "$6"]],
+    drinks: [["🍋", "Smoked lemonade", "House made", "$5"], ["🍺", "Local lager", "Tall can", "$8"], ["🧉", "Sweet tea", "Bottomless", "$4"], ["🥃", "Old fashioned", "Smoked with oak", "$14"]],
+  };
+  const dishes = document.getElementById("dishes"), tabs = document.getElementById("tabs"), pill = tabs.querySelector(".pill");
+  const show = k => {
+    dishes.innerHTML = M[k].map(([e, n, p, pr]) => `<div class="dish"><span class="em">${e}</span><div><h3>${n}</h3><p>${p}</p></div><b>${pr}</b></div>`).join("");
+    tabs.querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.k === k); if (b.dataset.k === k) { pill.style.left = b.offsetLeft + "px"; pill.style.width = b.offsetWidth + "px"; } });
+  };
+  tabs.querySelectorAll("button").forEach(b => b.onclick = () => show(b.dataset.k));
+  document.fonts.ready.then(() => show("meat")); show("meat");
+
+  // reservation
+  let ppl = 2, time = null;
+  const times = document.getElementById("times"), tk = document.getElementById("tk"), tt = document.getElementById("tt"), ticket = document.getElementById("ticket");
+  ["5:00", "5:30", "6:15", "7:00", "7:45", "8:30"].forEach(t => { const b = document.createElement("button"); b.textContent = t; b.onclick = () => { time = t; upd(); }; times.append(b); });
+  const upd = () => {
+    document.getElementById("ppl").textContent = ppl; tk.textContent = `${ppl} ${ppl > 1 ? "people" : "person"}`;
+    tt.textContent = time ? `Tonight at ${time}` : "Pick a time";
+    times.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.textContent === time));
+    ticket.classList.remove("ok"); document.getElementById("hold").textContent = "Hold my table";
+  };
+  document.getElementById("minus").onclick = () => { ppl = Math.max(1, ppl - 1); upd(); };
+  document.getElementById("plus").onclick = () => { ppl = Math.min(12, ppl + 1); upd(); };
+  document.getElementById("hold").onclick = () => { if (!time) return; ticket.classList.add("ok"); document.getElementById("hold").textContent = "Held. See you tonight."; };
+
+  if (location.search.includes("tour")) {
+    document.querySelector(".demo").style.display = "none";
+    const se = document.scrollingElement, tb = tabs.querySelectorAll("button");
+    let k = 0;
+    const steps = [
+      () => se.scrollTo({ top: 0, behavior: "smooth" }),
+      () => se.scrollTo({ top: document.getElementById("menu").offsetTop - 20, behavior: "smooth" }),
+      () => tb[1].click(), () => tb[2].click(), () => tb[0].click(),
+      () => se.scrollTo({ top: document.getElementById("reserve").offsetTop - 20, behavior: "smooth" }),
+      () => { ppl = 4; upd(); }, () => times.children[3].click(), () => document.getElementById("hold").click(),
+    ];
+    setInterval(() => { steps[k % steps.length](); k++; }, 1500);
+  }
+})();
+</script>
+</body>
+</html>

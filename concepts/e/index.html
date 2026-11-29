@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/concepts/kit/kit.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 :root{--bg:#0b0b0c;--ink:#f3f1ec;--mute:#bdb8af;--acc:#ff5a2e;--gut:clamp(18px,4vw,56px)}
@@ -20,7 +21,8 @@ a{color:inherit;text-decoration:none}
 .logo{display:flex;align-items:center;gap:10px;font:600 17px/1 "Archivo";font-variation-settings:"wdth" 112}
 .logo svg{width:28px;fill:currentColor}
 .nav .cta{margin-left:auto;background:var(--acc);color:#111;border-radius:99px;padding:11px 18px;font-size:15px;font-weight:600;transition:background .3s,color .3s}
-.at-end .nav{color:#111}.at-end .nav .cta{background:#111;color:#f3f1ec}.at-end .chap span{color:rgba(17,17,17,.5)}.at-end .chap span.on{color:#111}
+.nav{transition:background .3s}.solid-nav .nav{background:rgba(12,12,13,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.at-end .nav{color:#111;background:none;backdrop-filter:none}.at-end .nav .cta{background:#111;color:#f3f1ec}.at-end .chap span{color:rgba(17,17,17,.5)}.at-end .chap span.on{color:#111}
 
 .runway{height:calc(var(--n, 7) * 115vh)}
 .scene{position:fixed;inset:0;overflow:hidden;visibility:hidden;will-change:transform,clip-path}
@@ -61,7 +63,22 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
 .frame.app .bar span{font:500 11px "JetBrains Mono";color:#2f6f5e;text-transform:uppercase}
 .frame.app .in{position:absolute;left:0;right:0;top:100%;height:46px;background:#f3f1ec;color:#777;border-radius:0 0 16px 16px;display:flex;align-items:center;padding:0 14px;font-size:13px}
 .frame.dot{border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 0 80px rgba(255,90,46,.55)}
+@media(max-width:800px){.frame.dot .lbl{display:none}}
 .frame.dot .lbl{position:absolute;left:50%;top:calc(100% + 18px);translate:-50% 0;white-space:nowrap;font:500 12px "JetBrains Mono";letter-spacing:.04em;text-transform:uppercase;color:#fff}
+
+
+/* scene backgrounds that are the work itself */
+.wallbg{display:flex;justify-content:center;align-items:center;gap:14px;background:#0b0b0c}
+.wallbg div{height:68%;aspect-ratio:9/16;flex:none;overflow:hidden;border-radius:18px}
+.wallbg div:nth-child(odd){transform:translateY(6%)}
+.wallbg video{width:100%;height:100%;object-fit:cover}
+.sitebg{background:#f4f1ea;overflow:hidden}
+.sitebg iframe{position:absolute;left:0;top:0;width:1280px;border:0;transform-origin:0 0;pointer-events:none}
+.appbg{background:#e9e5dd;overflow:hidden}
+.appbg .scaler{position:absolute;left:50%;top:50%;width:760px;height:460px}
+.glass{background:rgba(12,12,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(243,241,236,.14);border-radius:22px;padding:clamp(20px,2.6vw,36px)}
+.glass h2{font-size:clamp(44px,5.6vw,96px)}
+@media(max-width:800px){.fg .glass{margin-top:8px}}
 
 /* last scene */
 .end .bg{background:var(--acc)}
@@ -127,13 +144,12 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
 </section>
 
 <section class="scene" data-portal="ad">
-  <div class="bg"><img src="/assets/media/barber-cut.jpg" alt=""></div>
+  <div class="bg wallbg"><div><video src="/assets/media/4f3fcfde-preview.mp4" poster="/assets/media/4f3fcfde.jpg" muted loop playsinline preload="none"></video></div><div><video src="/assets/media/ac870aaa-preview.mp4" poster="/assets/media/ac870aaa.jpg" muted loop playsinline preload="none"></video></div><div><video src="/assets/media/f05ef31c-preview.mp4" poster="/assets/media/f05ef31c.jpg" muted loop playsinline preload="none"></video></div><div><video src="/assets/media/055b96c2-preview.mp4" poster="/assets/media/055b96c2.jpg" muted loop playsinline preload="none"></video></div><div><video src="/assets/media/bf5150f4-preview.mp4" poster="/assets/media/bf5150f4.jpg" muted loop playsinline preload="none"></video></div></div>
   <div class="shade"></div>
-  <div class="fg"><div class="copy">
+  <div class="fg"><div class="copy glass">
     <span class="mono kick">02 · Social media</span>
     <h2>We <em>post</em> it.</h2>
-    <p>One shoot becomes a month of posts for Instagram, TikTok and YouTube Shorts. We schedule them and answer the comments.</p>
-    <div class="minis"><div><video src="/assets/media/f05ef31c-preview.mp4" poster="/assets/media/f05ef31c.jpg" muted loop playsinline preload="none"></video></div><div><video src="/assets/media/4f3fcfde-preview.mp4" poster="/assets/media/4f3fcfde.jpg" muted loop playsinline preload="none"></video></div><div><video src="/assets/media/ac870aaa-preview.mp4" poster="/assets/media/ac870aaa.jpg" muted loop playsinline preload="none"></video></div></div>
+    <p>Reels cut for Instagram, TikTok and YouTube Shorts, scheduled a month ahead. We answer the comments too.</p>
     <a class="more" href="/management/">Social media management</a>
   </div></div>
 </section>
@@ -151,23 +167,21 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
 </section>
 
 <section class="scene" data-portal="app">
-  <div class="bg"><img src="/assets/media/nac-hall.jpg" alt=""></div>
-  <div class="shade"></div>
-  <div class="fg"><div class="copy">
+  <div class="bg sitebg"><iframe data-src="/concepts/sites/realty/?tour" title="Demo website" tabindex="-1" aria-hidden="true"></iframe></div>
+  <div class="fg"><div class="copy glass">
     <span class="mono kick">04 · Websites</span>
     <h2>We <em>build</em> it.</h2>
-    <p>Fast sites built around your footage, hosted and kept running by us, with an AI assistant that answers questions and collects leads.</p>
-    <a class="more" href="/development/">Websites</a>
+    <p>This is a live demo we built for a made-up realtor: listings that filter and a mortgage calculator that works. Yours gets the same care.</p>
+    <a class="more" href="/concepts/sites/realty/" target="_blank" rel="noopener">Open the demo ↗</a>
   </div></div>
 </section>
 
 <section class="scene" data-portal="dot">
-  <div class="bg"><img src="/assets/media/fulford-lab.jpg" alt=""></div>
-  <div class="shade"></div>
-  <div class="fg"><div class="copy">
+  <div class="bg appbg"><div class="scaler"><div data-kit="inbox"></div></div></div>
+  <div class="fg"><div class="copy glass">
     <span class="mono kick">05 · Automation</span>
     <h2>Then it <em>runs itself.</em></h2>
-    <div class="chips"><div class="chip"><b>Email</b>Replies drafted for you to approve</div><div class="chip"><b>Bookkeeping</b>Receipts sorted, sales tax split out</div><div class="chip"><b>Calendar</b>Bookings added automatically</div><div class="chip"><b>Social</b>Next week’s posts queued</div></div>
+    <p>The assistant drafts the reply, files the receipt and books the appointment. You tap approve.</p>
     <a class="more" href="/automation/">AI automation</a>
   </div></div>
 </section>
@@ -195,6 +209,7 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
 <div class="mono hint" aria-hidden="true">Scroll to step through ↓</div>
 <div class="prog" aria-hidden="true"><i></i></div>
 
+<script src="/concepts/kit/kit.js"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -237,10 +252,22 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
     { const w = m ? W * .42 : Math.min(W * .22, H * .42), h = w * 5 / 4; G[2] = box(w, h, m ? at(.5, .72) : at(.72, .53), 8, 160); }
     { const w = m ? W * .8 : W * .4, h = w * 10 / 16; G[3] = box(w, h, m ? at(.5, .74) : at(.7, .54), 10, 120); }
     { const w = m ? W * .66 : W * .3, h = w * 3 / 4; G[4] = box(w, h, m ? at(.5, .74) : at(.7, .52), 16, 140); }
-    { const d = m ? W * .3 : Math.min(W * .14, H * .24); G[5] = box(d, d, m ? at(.5, .76) : at(.7, .5), d / 2, 0); }
+    { const d = m ? W * .3 : Math.min(W * .14, H * .24); G[5] = box(d * .7, d * .7, m ? at(.86, .93) : at(.2, .84), d * .35, 0); }
     G.forEach((g, i) => { if (frames[i]) { frames[i].style.width = g.w + "px"; frames[i].style.height = g.h + "px"; } });
   };
   layout(); addEventListener("resize", layout);
+
+  const site = $(".sitebg iframe"), scaler = $(".appbg .scaler");
+  const fitBgs = () => {
+    const W = innerWidth, H = innerHeight, w0 = W < 800 ? 390 : 1280, s = W / w0;
+    site.style.width = w0 + "px"; site.style.height = (H / s) + "px"; site.style.transform = `scale(${s})`;
+    const m = W < 800, bw = m ? 380 : 760, k = m ? Math.min(W * .92 / 380, H * .36 / 460) : Math.min(W * .58 / 760, H * .78 / 460);
+    scaler.style.width = bw + "px";
+    scaler.style.left = (m ? 50 : 66) + "%"; scaler.style.top = (m ? 74 : 50) + "%";
+    scaler.style.transform = `translate(-50%,-50%) scale(${k})`;
+  };
+  fitBgs(); addEventListener("resize", fitBgs);
+
 
   const len = () => document.documentElement.scrollHeight - innerHeight;
   let cam = scrollY / Math.max(1, len()) * (N - 1), last = -1;
@@ -298,6 +325,8 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
       nb.style.transform = `scale(${Math.max(1.1 * Math.pow(k / g.K, .25), need * 1.03)})`;
     } else { reset(cur); }
 
+    if (i >= 2 && !site.src) site.src = site.dataset.src;
+
     // play only what is on screen
     vids.forEach((vs, j) => vs.forEach(v => { const on = j === i || (j === i + 1 && i < N - 1); if (on && v.paused) v.play().catch(() => {}); else if (!on && !v.paused) v.pause(); }));
 
@@ -306,6 +335,7 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
     $(".prog i").style.transform = `scaleX(${cam / (N - 1)})`;
     $(".hint").style.opacity = cam > .15 ? 0 : 1;
     document.documentElement.classList.toggle("at-end", cam > N - 1.12);
+    document.documentElement.classList.toggle("solid-nav", cam > 3.6 && cam <= N - 1.12);
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);

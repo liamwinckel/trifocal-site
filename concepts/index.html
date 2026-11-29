@@ -30,7 +30,15 @@ a.c:hover{transform:translateY(-4px);border-color:#ff5a2e}
 .t6 i b{background:#2a2f3a center/cover;aspect-ratio:16/10;border-radius:3px}
 .t6 span{position:relative;color:#d4ff3a;font-variation-settings:"wdth" 125;font-size:clamp(26px,2.6vw,40px);text-shadow:0 4px 20px #000}
 .round{display:block;margin:0 0 18px;color:#a8a49c}
-.grid+.round{margin-top:64px}
+.grid+.round,.note+.round,.need+.round{margin-top:64px}
+.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sites a{border:1px solid rgba(243,241,236,.14);border-radius:16px;padding:18px 20px;display:grid;gap:4px;color:inherit;text-decoration:none;transition:border-color .25s}
+.sites a:hover{border-color:#ff5a2e}.sites b{font:700 22px "Archivo";font-variation-settings:"wdth" 112}.sites span{color:#a8a49c;font-size:14px}
+.note{color:#a8a49c;font-size:14px;margin:12px 0 0}
+.need{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.need div{border:1.5px dashed rgba(255,90,46,.6);border-radius:16px;padding:18px;background:repeating-linear-gradient(-45deg,rgba(255,90,46,.07) 0 12px,transparent 12px 24px)}
+.need b{font:500 12px "JetBrains Mono";color:#ff5a2e}.need h3{margin:6px 0;font:700 20px "Archivo"}.need p{font-size:14px}
+@media(max-width:900px){.sites,.need{grid-template-columns:1fr}}
 .mono{font:500 12px "JetBrains Mono";color:#ff5a2e}
 h2{margin:0;font:700 26px/1.1 "Archivo";font-variation-settings:"wdth" 112;letter-spacing:-.02em}
 p{margin:0;color:#a8a49c;font-size:15px}
@@ -40,13 +48,30 @@ p{margin:0;color:#a8a49c;font-size:15px}
 <body>
 <span class="mono">Trifocal Media · home page concepts</span>
 <h1>Six ways to tell the whole story</h1>
-<p class="sub">Round two (D to F) leads with the strongest footage and mixes vertical scrolling with push-through moments. Each concept is the full home page as one scroll: the reel, the six departments, the work, the clients and the call to book. Open one and scroll slowly; they’re built to be felt, not skimmed.</p>
+<p class="sub">Round two (D to F) is the pick, reworked: no shot used twice on a page, and every section shows what it talks about. Video sections show your footage; websites, social, ads and automation show working demos built in code. Orange striped boxes mark assets I need from you.</p>
 <span class="mono round">Round two</span>
 <div class="grid">
-  <a class="c" href="d/"><div class="t4wrap"><div class="thumb t4">TRIFOCAL</div></div><span class="mono">Concept D · vertical</span><h2>Editorial</h2><p>Light and magazine-like. You dive through the letters of TRIFOCAL into the reel, then scroll past drifting columns of work, a stack of department cards and a sideways strip of reels.</p></a>
-  <a class="c" href="e/"><div class="thumb t5">We post it.</div><span class="mono">Concept E · push-through</span><h2>Through the Screen</h2><p>Every chapter holds a screen that shows the next one: the logo, a phone, an ad, a browser, an inbox. Scroll and you push through it into the next part of the business.</p></a>
-  <a class="c" href="f/"><div class="thumb t6"><i><b style="background-image:url(/assets/media/nac-hall.jpg)"></b><b style="background-image:url(/assets/media/barber-cut.jpg)"></b><b style="background-image:url(/assets/media/fulford-field.jpg)"></b><b style="background-image:url(/assets/media/glam-van.jpg)"></b><b style="background-image:url(/assets/media/bbq-portrait.jpg)"></b><b style="background-image:url(/assets/media/reel-wide.jpg)"></b><b style="background-image:url(/assets/media/nac-bar.jpg)"></b><b style="background-image:url(/assets/media/fulford-lab.jpg)"></b><b style="background-image:url(/assets/media/glam-drone.jpg)"></b><b style="background-image:url(/assets/media/realty-team.jpg)"></b><b style="background-image:url(/assets/media/nac-hall.jpg)"></b><b style="background-image:url(/assets/media/barber-cut.jpg)"></b><b style="background-image:url(/assets/media/fulford-field.jpg)"></b><b style="background-image:url(/assets/media/glam-van.jpg)"></b><b style="background-image:url(/assets/media/bbq-portrait.jpg)"></b><b style="background-image:url(/assets/media/reel-wide.jpg)"></b><b style="background-image:url(/assets/media/nac-bar.jpg)"></b><b style="background-image:url(/assets/media/fulford-lab.jpg)"></b><b style="background-image:url(/assets/media/glam-drone.jpg)"></b><b style="background-image:url(/assets/media/realty-team.jpg)"></b><b style="background-image:url(/assets/media/nac-hall.jpg)"></b><b style="background-image:url(/assets/media/barber-cut.jpg)"></b><b style="background-image:url(/assets/media/fulford-field.jpg)"></b><b style="background-image:url(/assets/media/glam-van.jpg)"></b><b style="background-image:url(/assets/media/bbq-portrait.jpg)"></b></i><span>Mosaic</span></div><span class="mono">Concept F · both</span><h2>Mosaic</h2><p>Starts full screen on the reel, pulls back to reveal a tilted wall of all the work, scrolls over it, then dives into one tile to book a call.</p></a>
+  <a class="c" href="d/"><div class="t4wrap"><div class="thumb t4">TRIFOCAL</div></div><span class="mono">Concept D · vertical</span><h2>Editorial</h2><p>Light and magazine-like. You dive through the letters of TRIFOCAL into the reel, then past drifting columns of work, department cards with live demos (feed, ad builder, phone site, inbox), a full-size demo website and a sideways strip of reels.</p></a>
+  <a class="c" href="e/"><div class="thumb t5">We post it.</div><span class="mono">Concept E · push-through</span><h2>Through the Screen</h2><p>Every chapter holds a screen showing the next one. Push through the phone into a wall of reels, through the browser into a live demo site, through the inbox into the working assistant.</p></a>
+  <a class="c" href="f/"><div class="thumb t6"><i><b style="background-image:url(/assets/media/nac-hall.jpg)"></b><b style="background-image:url(/assets/media/barber-cut.jpg)"></b><b style="background-image:url(/assets/media/fulford-field.jpg)"></b><b style="background-image:url(/assets/media/glam-van.jpg)"></b><b style="background-image:url(/assets/media/bbq-portrait.jpg)"></b><b style="background-image:url(/assets/media/reel-wide.jpg)"></b><b style="background-image:url(/assets/media/nac-bar.jpg)"></b><b style="background-image:url(/assets/media/fulford-lab.jpg)"></b><b style="background-image:url(/assets/media/glam-drone.jpg)"></b><b style="background-image:url(/assets/media/realty-team.jpg)"></b><b style="background-image:url(/assets/media/fulford-park.jpg)"></b><b style="background-image:url(/assets/media/bbq-grill.jpg)"></b><b style="background-image:url(/assets/media/barber-chair.jpg)"></b><b style="background-image:url(/assets/media/realty-cheque.jpg)"></b><b style="background-image:url(/assets/media/fulford-class.jpg)"></b><b style="background-image:url(/assets/media/nac-portrait.jpg)"></b><b style="background-image:url(/assets/media/bbq-yard.jpg)"></b><b style="background-image:url(/assets/media/81a356e9.jpg)"></b><b style="background-image:url(/assets/media/99eb98d7.jpg)"></b><b style="background-image:url(/assets/media/14fc2fe8.jpg)"></b></i><span>Mosaic</span></div><span class="mono">Concept F · both</span><h2>Mosaic</h2><p>Starts on the reel, pulls back to a tilted wall of 30 different shots, then the departments light up one by one with a live demo beside each. Ends by diving into the green tile.</p></a>
 </div>
+
+<span class="mono round">Demo websites</span>
+<div class="sites">
+  <a href="sites/barber/"><b>Fade &amp; Co.</b><span>Barber · online booking</span></a>
+  <a href="sites/realty/"><b>Harbour &amp; Pine</b><span>Realtor · listings and mortgage calculator</span></a>
+  <a href="sites/smokehouse/"><b>Ember &amp; Oak</b><span>Restaurant · menu and table booking</span></a>
+</div>
+<p class="note">Made-up businesses, built to show what a Trifocal site can do. Each one works on a phone.</p>
+
+<span class="mono round">Assets I need from you</span>
+<div class="need">
+  <div><b>A1</b><h3>Behind the scenes</h3><p>You or the crew filming: gimbal, drone, lights. A 16:9 video loop, 8 to 12 seconds. Used for the Video department in D and F.</p></div>
+  <div><b>A2</b><h3>Your design work</h3><p>Three to six images of logos, brand kits or thumbnails you designed. Used for the Design department in D and F.</p></div>
+  <div><b>A3 · optional</b><h3>Client logos</h3><p>SVG or PNG logos for the clients we list. They would replace the plain names in the client sections.</p></div>
+  <div><b>Also</b><h3>Who was the gala for?</h3><p>Three event photos are captioned “Evening gala” because I don’t know the client. A name lets me credit it.</p></div>
+</div>
+
 <span class="mono round">Round one</span>
 <div class="grid">
   <a class="c" href="a/"><div class="thumb t1">Make it.</div><span class="mono">Concept A</span><h2>Screening Room</h2><p>Dark and cinematic. The reel shrinks into a frame as the headline splits, the departments slide sideways, and a red dot grows until it fills the screen.</p></a>

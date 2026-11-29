@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/concepts/kit/kit.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 :root{--cream:#efe9df;--ink:#141210;--mute:#6f6a62;--acc:#ff5a2e;--gut:clamp(18px,4vw,56px)}
@@ -81,9 +82,25 @@ a{color:inherit;text-decoration:none}
 .card p{margin:0;max-width:38ch;font-size:clamp(16px,1.3vw,19px);opacity:.85}
 .card .go{display:inline-flex;align-items:center;gap:10px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:3px;align-self:start}
 .card .pic{position:relative;margin:14px;border-radius:12px;overflow:hidden}
-.card .pic img,.card .pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .pic>img,.card .pic>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 @media(max-width:800px){.card{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:min(82vh,700px)}.card .txt{gap:12px}.card h3{margin-top:8px}.card .pic{margin:0 12px 12px}}
+
+
+/* kit widgets inside cards */
+.card .pic{background:rgba(0,0,0,.06)}
+.card .pic>[data-kit]{position:absolute;inset:0}
+.card .pic>.kitbox{inset:5%}
+.card .pic .kit-need{border-radius:12px}
+
+/* websites: a big screen that stands up as it scrolls in */
+.sites{padding:clamp(80px,14vh,150px) var(--gut);perspective:1600px}
+.sites header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:44px}
+.sites h2{margin:8px 0 0;font:800 clamp(48px,8vw,128px)/.88 "Archivo";font-variation-settings:"wdth" 70;letter-spacing:-.03em;text-transform:uppercase}
+.sites h2 .serif{text-transform:none;font-style:italic;font-weight:400;color:var(--acc)}
+.sites header p{max-width:36ch;margin:0;color:var(--mute)}
+.screen{height:min(78vh,760px);transform-origin:50% 100%;will-change:transform}
+@media(max-width:700px){.screen{height:62vh}}
 
 /* 5 the feed: a sideways strip of vertical films */
 .feed{height:360vh;position:relative;background:var(--ink);color:var(--cream)}
@@ -131,7 +148,7 @@ footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin
 <body>
 <header class="nav">
   <a class="logo" href="../"><svg viewBox="44 70 212 180" aria-hidden="true"><path d="M48 75h204l-20 43h-87v127h-45V118H48z"/><path d="M158 132h72l-18 33h-9v80h-45z"/></svg>Trifocal</a>
-  <nav class="links"><a href="#work">Work</a><a href="#departments">Departments</a><a href="#feed">Reels</a></nav>
+  <nav class="links"><a href="#work">Work</a><a href="#departments">Departments</a><a href="#sites">Websites</a><a href="#feed">Reels</a></nav>
   <a class="cta" href="/consultation/">Book a call</a>
 </header>
 
@@ -157,37 +174,42 @@ footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin
 </section>
 
 <section class="work" id="work">
-  <header><h2>The work, <span class="serif">not the pitch.</span></h2><p>Brand films, events, ads and reels for schools, trades, tech and local favourites.</p></header>
+  <header><h2>The work, <span class="serif">not the pitch.</span></h2><p>Films and photos from schools, trades, tech and local favourites. Every frame shot and cut by us.</p></header>
   <div class="cols">
     <div class="col" data-speed="-0.18">
-      <a class="tile r45" href="/our-work/"><figure><img src="/assets/media/bbq-portrait.jpg" alt="Canadian BBQ Boys cleaning a grill"></figure><figcaption>Canadian BBQ Boys<span>Brand shoot</span></figcaption></a>
+      <a class="tile r45" href="/our-work/"><figure><img src="/assets/media/bbq-portrait.jpg" alt="Canadian BBQ Boys cleaning a grill" loading="lazy"></figure><figcaption>Canadian BBQ Boys<span>Brand photography</span></figcaption></a>
       <a class="tile r169" href="/our-work/"><figure><video src="/assets/media/81a356e9-preview.mp4" poster="/assets/media/81a356e9.jpg" muted loop playsinline preload="none"></video></figure><figcaption>Fulford Academy<span>School film</span></figcaption></a>
-      <a class="tile r32" href="/our-work/"><figure><img src="/assets/media/nac-bar.jpg" alt="Bartenders working an evening event"></figure><figcaption>Evening gala<span>Event coverage</span></figcaption></a>
-      <a class="tile r916" href="/our-work/"><figure><video src="/assets/media/ac870aaa-preview.mp4" poster="/assets/media/ac870aaa.jpg" muted loop playsinline preload="none"></video></figure><figcaption>Race day<span>Motorsport reel</span></figcaption></a>
+      <a class="tile r32" href="/our-work/"><figure><img src="/assets/media/nac-bar.jpg" alt="Bartenders working an evening event" loading="lazy"></figure><figcaption>Evening gala<span>Event coverage</span></figcaption></a>
+      <a class="tile r32" href="/our-work/"><figure><img src="/assets/media/glam-drone.jpg" alt="Drone shot of a Glam Detailing job" loading="lazy"></figure><figcaption>Glam Detailing<span>Drone</span></figcaption></a>
     </div>
     <div class="col" data-speed="0.12">
-      <a class="tile r32" href="/our-work/"><figure><img src="/assets/media/nac-hall.jpg" alt="Guests in a glass hall at an evening event"></figure><figcaption>Evening gala<span>Event coverage</span></figcaption></a>
-      <a class="tile r916" href="/our-work/"><figure><video src="/assets/media/f05ef31c-preview.mp4" poster="/assets/media/f05ef31c.jpg" muted loop playsinline preload="none"></video></figure><figcaption>Capital Barber Shop<span>Vertical reel</span></figcaption></a>
+      <a class="tile r32" href="/our-work/"><figure><img src="/assets/media/nac-hall.jpg" alt="Guests in a glass hall at an evening event" loading="lazy"></figure><figcaption>Evening gala<span>Venue wide</span></figcaption></a>
+      <a class="tile r23" href="/our-work/"><figure><img src="/assets/media/barber-chair.jpg" alt="A straight-razor line-up" loading="lazy"></figure><figcaption>Capital Barber Shop<span>Portrait</span></figcaption></a>
       <a class="tile r169" href="/our-work/"><figure><video src="/assets/media/99eb98d7-preview.mp4" poster="/assets/media/99eb98d7.jpg" muted loop playsinline preload="none"></video></figure><figcaption>Glam Detailing<span>Mobile detailing promo</span></figcaption></a>
-      <a class="tile r32" href="/our-work/"><figure><img src="/assets/media/fulford-lab.jpg" alt="Students building a model in a lab"></figure><figcaption>Fulford Academy<span>Campus photography</span></figcaption></a>
+      <a class="tile r32" href="/our-work/"><figure><img src="/assets/media/fulford-lab.jpg" alt="Students building a model in a lab" loading="lazy"></figure><figcaption>Fulford Academy<span>Campus photography</span></figcaption></a>
     </div>
     <div class="col" data-speed="-0.32">
-      <a class="tile r32" href="/our-work/"><figure><img src="/assets/media/fulford-field.jpg" alt="A soccer ball on the Fulford Academy field"></figure><figcaption>Fulford Academy<span>Campus photography</span></figcaption></a>
-      <a class="tile r23" href="/our-work/"><figure><img src="/assets/media/barber-chair.jpg" alt="A straight-razor line-up at Capital Barber Shop"></figure><figcaption>Capital Barber Shop<span>Photography</span></figcaption></a>
+      <a class="tile r32" href="/our-work/"><figure><img src="/assets/media/fulford-field.jpg" alt="A soccer ball on the Fulford Academy field" loading="lazy"></figure><figcaption>Fulford Academy<span>Grounds</span></figcaption></a>
+      <a class="tile r23" href="/our-work/"><figure><img src="/assets/media/nac-portrait.jpg" alt="Serving food at an evening event" loading="lazy"></figure><figcaption>Evening gala<span>Catering detail</span></figcaption></a>
       <a class="tile r169" href="/our-work/"><figure><video src="/assets/media/14fc2fe8-preview.mp4" poster="/assets/media/14fc2fe8.jpg" muted loop playsinline preload="none"></video></figure><figcaption>Twilight Technologies<span>App launch video</span></figcaption></a>
-      <a class="tile r32" href="/our-work/"><figure><img src="/assets/media/glam-drone.jpg" alt="Drone shot of a Glam Detailing job"></figure><figcaption>Glam Detailing<span>Drone</span></figcaption></a>
+      <a class="tile r32" href="/our-work/"><figure><img src="/assets/media/realty-team.jpg" alt="The Your Home Sold Guaranteed Realty team" loading="lazy"></figure><figcaption>Your Home Sold Guaranteed Realty<span>Team photos</span></figcaption></a>
     </div>
   </div>
 </section>
 
 <section class="stack" id="departments">
   <div class="intro"><h2>Six departments. <em>One phone number.</em></h2><span class="mono" style="color:var(--mute)">Scroll to stack</span></div>
-  <article class="card" style="--i:0;background:#141210;color:#efe9df"><div class="txt"><span class="num">01 / 06</span><h3>Video</h3><p>Brand films, ads, events and reels, shot in 4K with drones and stabilizers, cut in-house.</p><a class="go" href="/production/">Video production →</a></div><div class="pic"><video src="/assets/media/reel-wide.mp4" poster="/assets/media/reel-wide.jpg" muted loop playsinline preload="none"></video></div><div class="dim"></div></article>
-  <article class="card" style="--i:1;background:#d9d1c3"><div class="txt"><span class="num">02 / 06</span><h3>Design</h3><p>Logos, brand kits, thumbnails and motion graphics that match the footage.</p><a class="go" href="/design/">Graphic design →</a></div><div class="pic"><video src="/assets/media/e3db6bb8-preview.mp4" poster="/assets/media/e3db6bb8.jpg" muted loop playsinline preload="none"></video></div><div class="dim"></div></article>
-  <article class="card" style="--i:2;background:#ff5a2e"><div class="txt"><span class="num">03 / 06</span><h3>Social</h3><p>One shoot becomes a month of posts. We schedule them, post them and answer the comments.</p><a class="go" href="/management/">Social media management →</a></div><div class="pic"><img src="/assets/media/barber-cut.jpg" alt="A fade at Capital Barber Shop"></div><div class="dim"></div></article>
-  <article class="card" style="--i:3;background:#1f3b33;color:#efe9df"><div class="txt"><span class="num">04 / 06</span><h3>Ads</h3><p>Paid social, search, SEO and email. We read the numbers every month and move the money to what works.</p><a class="go" href="/marketing/">Marketing and ads →</a></div><div class="pic"><video src="/assets/media/200c955c-preview.mp4" poster="/assets/media/200c955c.jpg" muted loop playsinline preload="none"></video></div><div class="dim"></div></article>
-  <article class="card" style="--i:4;background:#2b2f66;color:#efe9df"><div class="txt"><span class="num">05 / 06</span><h3>Websites</h3><p>Fast sites built around your footage, hosted and kept running by us.</p><a class="go" href="/development/">Websites →</a></div><div class="pic"><img src="/assets/media/glam-van.jpg" alt="Shooting the Glam Detailing van from above"></div><div class="dim"></div></article>
-  <article class="card" style="--i:5;background:#efe9df;box-shadow:inset 0 0 0 1px rgba(20,18,16,.2)"><div class="txt"><span class="num">06 / 06</span><h3>Automation</h3><p>AI that drafts email replies, sorts receipts and books appointments, set up and looked after by us.</p><a class="go" href="/automation/">AI automation →</a></div><div class="pic"><img src="/assets/media/fulford-class.jpg" alt="A teacher helping students in class"></div><div class="dim"></div></article>
+  <article class="card" style="--i:0;background:#141210;color:#efe9df"><div class="txt"><span class="num">01 / 06</span><h3>Video</h3><p>Brand films, ads, events and reels. Shot in 4K with drones and stabilizers, cut in-house.</p><a class="go" href="/production/">Video production →</a></div><div class="pic"><div data-kit="need" data-need="A1"></div></div><div class="dim"></div></article>
+  <article class="card" style="--i:1;background:#d9d1c3"><div class="txt"><span class="num">02 / 06</span><h3>Design</h3><p>Logos, brand kits, thumbnails and motion graphics that match the footage.</p><a class="go" href="/design/">Graphic design →</a></div><div class="pic"><div data-kit="need" data-need="A2"></div></div><div class="dim"></div></article>
+  <article class="card" style="--i:2;background:#ff5a2e"><div class="txt"><span class="num">03 / 06</span><h3>Social</h3><p>One shoot becomes a month of posts. We schedule them, post them and answer the comments.</p><a class="go" href="/management/">Social media management →</a></div><div class="pic"><div class="kitbox" data-kit="social" data-imgs="glam-van.jpg,bbq-yard.jpg,barber-cut.jpg,fulford-class.jpg,fulford-park.jpg,realty-cheque.jpg,bbq-grill.jpg,37d40b8d.jpg,654c072f.jpg"></div></div><div class="dim"></div></article>
+  <article class="card" style="--i:3;background:#1f3b33;color:#efe9df"><div class="txt"><span class="num">04 / 06</span><h3>Ads</h3><p>Paid social, search and email. We test the headlines, watch the numbers every month and move the money to what works.</p><a class="go" href="/marketing/">Marketing and ads →</a></div><div class="pic"><div class="kitbox" data-kit="ads" data-media="0c7c7dc4-preview.mp4" data-name="Trifocal Media" data-site="trifocalmedia.com" data-heads="One shoot, a month of content|Video, social and ads from one team|Book a free 30-minute call"></div></div><div class="dim"></div></article>
+  <article class="card" style="--i:4;background:#2b2f66;color:#efe9df"><div class="txt"><span class="num">05 / 06</span><h3>Websites</h3><p>Fast sites that work as well on a phone as on a laptop. Hosted and kept running by us.</p><a class="go" href="/development/">Websites →</a></div><div class="pic"><div class="kitbox" data-kit="browser" data-device="phone" data-sites="smokehouse"></div></div><div class="dim"></div></article>
+  <article class="card" style="--i:5;background:#efe9df;box-shadow:inset 0 0 0 1px rgba(20,18,16,.2)"><div class="txt"><span class="num">06 / 06</span><h3>Automation</h3><p>AI that drafts your email replies, sorts receipts and books appointments. You just approve.</p><a class="go" href="/automation/">AI automation →</a></div><div class="pic"><div class="kitbox" data-kit="inbox"></div></div><div class="dim"></div></article>
+</section>
+
+<section class="sites" id="sites">
+  <header><div><span class="mono" style="color:var(--acc)">Web development</span><h2>Sites that <span class="serif">do something.</span></h2></div><p>Booking, listings, calculators, menus. Three demo builds, live: switch tabs or open one and click around.</p></header>
+  <div class="screen"><div data-kit="browser" data-sites="barber,realty"></div></div>
 </section>
 
 <section class="feed" id="feed">
@@ -200,7 +222,8 @@ footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin
       <div class="reel"><div class="ph"><video src="/assets/media/055b96c2-preview.mp4" poster="/assets/media/055b96c2.jpg" muted loop playsinline preload="none"></video></div><div class="cap">Cocktail recipe<span>0:24</span></div></div>
       <div class="reel"><div class="ph"><video src="/assets/media/bf5150f4-preview.mp4" poster="/assets/media/bf5150f4.jpg" muted loop playsinline preload="none"></video></div><div class="cap">Complex Claims Restoration<span>1:13</span></div></div>
       <div class="reel"><div class="ph"><video src="/assets/media/e3db6bb8-preview.mp4" poster="/assets/media/e3db6bb8.jpg" muted loop playsinline preload="none"></video></div><div class="cap">Book trailer<span>0:26</span></div></div>
-      <div class="reel"><div class="ph"><video src="/assets/media/200c955c-preview.mp4" poster="/assets/media/200c955c.jpg" muted loop playsinline preload="none"></video></div><div class="cap">Canadian BBQ Boys<span>0:36</span></div></div>
+      <div class="reel"><div class="ph"><video src="/assets/media/200c955c-preview.mp4" poster="/assets/media/200c955c.jpg" muted loop playsinline preload="none"></video></div><div class="cap">Canadian BBQ Boys promo<span>0:36</span></div></div>
+      <div class="reel"><div class="ph"><video src="/assets/media/5e4bee64-preview.mp4" poster="/assets/media/5e4bee64.jpg" muted loop playsinline preload="none"></video></div><div class="cap">Twilight Technologies<span>1:27</span></div></div>
     </div>
     <div class="bar"><i></i></div>
   </div>
@@ -208,8 +231,8 @@ footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin
 
 <section class="clients">
   <span class="mono">Trusted by</span>
-  <div class="line a" data-dir="-1">Pearson Education <i>·</i> CHEO <i>·</i> Fulford Academy <i>·</i> Ontario Telemedicine Network <i>·</i> Twilight Technologies <i>·</i> Pearson Education <i>·</i> CHEO <i>·</i> Fulford Academy</div>
-  <div class="line b" data-dir="1">Capital Barber Shop <i>·</i> Canadian BBQ Boys <i>·</i> Glam Detailing <i>·</i> Phoenix Drones <i>·</i> Complex Claims Restoration <i>·</i> Capital Barber Shop <i>·</i> Canadian BBQ Boys</div>
+  <div class="line a" data-dir="-1">Pearson Education <i>·</i> CHEO <i>·</i> Ontario Telemedicine Network <i>·</i> J. J. McCullough <i>·</i> Fulford Academy <i>·</i> Twilight Technologies <i>·</i> Glam Detailing <i>·</i> Canadian BBQ Boys <i>·</i> Capital Barber Shop</div>
+  <div class="line b" data-dir="1">Phoenix Drones <i>·</i> Dynasty Trades in 5 <i>·</i> AF Sports <i>·</i> Narr8 <i>·</i> Elite Value Sports <i>·</i> Grad Concepts <i>·</i> The Heron Method <i>·</i> Complex Claims Restoration <i>·</i> Your Home Sold Guaranteed Realty</div>
 </section>
 
 <section class="ask">
@@ -223,6 +246,7 @@ footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin
 </section>
 </main>
 
+<script src="/concepts/kit/kit.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (() => {
@@ -297,6 +321,7 @@ footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin
   /* stacking cards */
   const cards = $$(".card");
 
+  const screen = $(".screen");
   /* feed */
   const feed = $(".feed"), track = $(".track"), bar = $(".feed .bar i");
 
@@ -338,6 +363,10 @@ footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin
       c.style.transform = `scale(${1 - cover * 0.06})`;
       c.querySelector(".dim").style.opacity = cover * 0.45;
     });
+
+    // websites: the screen stands up as it enters
+    const sr = screen.getBoundingClientRect();
+    if (sr.top < vh && sr.bottom > 0) { const t = clamp((vh - sr.top) / (vh * .8)); screen.style.transform = `rotateX(${(1 - ease(t)) * 28}deg) scale(${.9 + .1 * ease(t)})`; }
 
     // feed: vertical scroll drives the strip sideways
     const fp = prog(feed);

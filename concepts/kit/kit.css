@@ -1,0 +1,93 @@
+/* Trifocal concepts: live demo widgets (browser with demo sites, social feed, ad builder, inbox) and asset placeholders. */
+.kit{--k-ink:#141210;--k-paper:#fbfaf7;--k-mute:#7a756d;--k-line:rgba(20,18,16,.12);--k-acc:#ff5a2e;font:400 14px/1.4 "Archivo",system-ui,sans-serif;color:var(--k-ink);position:relative}
+.kit *{box-sizing:border-box}
+
+/* browser with a live demo site */
+.kit-browser{display:flex;flex-direction:column;width:100%;height:100%;border-radius:12px;overflow:hidden;background:#1b1c1e;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.kit-browser .kb-bar{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;background:#26272a;color:#c9c5bd}
+.kit-browser .kb-bar>i{width:10px;height:10px;border-radius:50%;background:#555;flex:none}
+.kit-browser .kb-url{margin-left:8px;flex:1;min-width:0;max-width:340px;background:#151618;border-radius:6px;padding:4px 10px;font:500 11px "JetBrains Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kit-browser .kb-tabs{display:flex;gap:4px;margin-left:auto}
+.kit-browser .kb-tabs button{all:unset;cursor:pointer;font:500 11px "JetBrains Mono",monospace;padding:5px 9px;border-radius:6px;color:#8d8a84;white-space:nowrap}
+.kit-browser .kb-tabs button.on{background:#3a3b3f;color:#fff}
+.kit-browser .kb-vp{position:relative;flex:1;overflow:hidden;background:#111}
+.kit-browser iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none;transition:opacity .4s}
+.kit-browser .kb-open{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(20,18,16,.85);color:#fff;border-radius:99px;padding:7px 12px;font:600 12px "Archivo";text-decoration:none;backdrop-filter:blur(6px)}
+.kit-browser .kb-open:hover{background:var(--k-acc)}
+@media(max-width:600px){.kit-browser .kb-tabs button{padding:5px 6px;font-size:10px}.kit-browser .kb-url{display:none}}
+
+.kit-browser.is-phone{width:auto;height:100%;aspect-ratio:390/800;margin:0 auto;border-radius:34px;padding:8px;background:#0e0e0f;box-shadow:0 40px 80px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.kit-browser.is-phone .kb-bar{display:none}
+.kit-browser.is-phone .kb-vp{border-radius:27px}
+.kit-browser.is-phone iframe{width:390px}
+.kit-browser.is-phone .kb-open{left:50%;right:auto;translate:-50% 0;white-space:nowrap}
+
+/* social: a phone showing a client's profile filling up with scheduled posts */
+.kit-social{width:100%;height:100%;display:grid;place-items:center}
+.kit-social .ks-phone{height:100%;max-height:100%;aspect-ratio:9/19;background:#0e0e0f;border-radius:34px;padding:8px;box-shadow:0 40px 80px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.kit-social .ks-screen{height:100%;border-radius:27px;overflow:hidden;background:var(--k-paper);display:flex;flex-direction:column;position:relative}
+.kit-social .ks-top{display:flex;align-items:center;gap:10px;padding:26px 12px 10px}
+.kit-social .ks-av{width:44px;height:44px;border-radius:50%;background:conic-gradient(#ff5a2e,#ffb347,#ff5a2e);padding:2px}
+.kit-social .ks-av b{display:block;width:100%;height:100%;border-radius:50%;background:#141210 center/cover;border:2px solid var(--k-paper)}
+.kit-social .ks-name{font-weight:700;font-size:13px}.kit-social .ks-name small{display:block;font-weight:400;color:var(--k-mute);font-size:11px}
+.kit-social .ks-tabs{display:flex;border-bottom:1px solid var(--k-line);font-size:11px;font-weight:600}
+.kit-social .ks-tabs span{flex:1;text-align:center;padding:7px 0;color:var(--k-mute)}.kit-social .ks-tabs span.on{color:var(--k-ink);box-shadow:inset 0 -2px 0 var(--k-ink)}
+.kit-social .ks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;overflow:hidden;flex:1;align-content:start}
+.kit-social .ks-grid div{aspect-ratio:4/5;background:#ddd center/cover;position:relative;animation:ksIn .6s cubic-bezier(.2,.8,.2,1) both}
+.kit-social .ks-grid div.new::after{content:"Scheduled";position:absolute;left:4px;top:4px;background:var(--k-acc);color:#fff;font:600 8px/1 "Archivo";padding:3px 5px;border-radius:4px}
+@keyframes ksIn{from{transform:scale(.6);opacity:0}}
+.kit-social .ks-toast{position:absolute;left:10px;right:10px;bottom:12px;background:#141210;color:#fff;border-radius:14px;padding:10px 12px;font-size:11.5px;display:flex;gap:8px;align-items:center;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.kit-social .ks-toast.on{transform:none}
+.kit-social .ks-toast i{width:8px;height:8px;border-radius:50%;background:#59d46b;flex:none}
+
+/* ads: one creative, three headlines being tested, audience and budget */
+.kit-ads{width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;background:var(--k-paper);border-radius:16px;padding:14px;box-shadow:0 40px 80px rgba(0,0,0,.3);overflow:hidden}
+.kit-ads .ka-ad{background:#fff;border:1px solid var(--k-line);border-radius:12px;padding:8px;display:flex;flex-direction:column;min-height:0}
+.kit-ads .ka-hd{display:flex;gap:6px;align-items:center;font-weight:700;font-size:11px;margin-bottom:6px}.kit-ads .ka-hd i{width:20px;height:20px;border-radius:50%;background:#2f6f5e}
+.kit-ads .ka-hd small{display:block;font-weight:400;color:var(--k-mute);font-size:9px}
+.kit-ads .ka-im{flex:1;min-height:0;border-radius:8px;overflow:hidden;background:#ddd}
+.kit-ads .ka-im img,.kit-ads .ka-im video{width:100%;height:100%;object-fit:cover;display:block}
+.kit-ads .ka-hl{font-weight:700;font-size:12.5px;margin-top:7px;min-height:2.6em;transition:opacity .3s}
+.kit-ads .ka-cta{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--k-mute);margin-top:4px}.kit-ads .ka-cta b{background:#141210;color:#fff;border-radius:5px;padding:4px 8px}
+.kit-ads .ka-side{display:flex;flex-direction:column;gap:9px;min-width:0;font-size:12px}
+.kit-ads h6{margin:0;font:500 9.5px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--k-mute)}
+.kit-ads .ka-v{display:flex;gap:7px;align-items:center;padding:6px 8px;border:1px solid var(--k-line);border-radius:8px;transition:.3s;font-size:11.5px}
+.kit-ads .ka-v b{font:600 10px "JetBrains Mono";width:16px;height:16px;border-radius:4px;display:grid;place-items:center;background:#eee;flex:none}
+.kit-ads .ka-v.on{border-color:var(--k-acc);background:rgba(255,90,46,.07)}.kit-ads .ka-v.on b{background:var(--k-acc);color:#fff}
+.kit-ads .ka-chips{display:flex;flex-wrap:wrap;gap:4px}
+.kit-ads .ka-chips span{border:1px solid var(--k-line);border-radius:99px;padding:3px 8px;font-size:10.5px}
+.kit-ads .ka-chips span.on{background:#141210;color:#fff;border-color:#141210}
+.kit-ads .ka-bud{height:6px;border-radius:9px;background:#eee;position:relative}.kit-ads .ka-bud i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--k-acc);transition:width 1s}
+.kit-ads .ka-row{display:flex;justify-content:space-between;font-size:11px}
+@media(max-width:600px){.kit-ads{grid-template-columns:1fr;grid-template-rows:1.3fr 1fr}.kit-ads .ka-chips{display:none}}
+
+/* inbox: replies drafted by the assistant, waiting for a yes */
+.kit-inbox{width:100%;height:100%;display:grid;grid-template-columns:.9fr 1.3fr;background:var(--k-paper);border-radius:16px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.3)}
+.kit-inbox .ki-list{border-right:1px solid var(--k-line);overflow:hidden}
+.kit-inbox .ki-h{padding:12px 12px 8px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.kit-inbox .ki-h span{font:500 9.5px "JetBrains Mono";color:#2f6f5e;text-transform:uppercase}
+.kit-inbox .ki-m{padding:9px 12px;border-top:1px solid var(--k-line);font-size:11.5px;transition:background .3s}
+.kit-inbox .ki-m b{display:block;font-size:12px}.kit-inbox .ki-m span{color:var(--k-mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kit-inbox .ki-m.on{background:rgba(255,90,46,.08);box-shadow:inset 3px 0 0 var(--k-acc)}
+.kit-inbox .ki-m.done b::after{content:" ✓ sent";color:#2d8a3e;font-weight:600}
+.kit-inbox .ki-read{padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;overflow:hidden}
+.kit-inbox .ki-q{background:#fff;border:1px solid var(--k-line);border-radius:12px;padding:10px 12px;font-size:12px}
+.kit-inbox .ki-q small{color:var(--k-mute);display:block;margin-bottom:3px}
+.kit-inbox .ki-d{border:1.5px dashed var(--k-acc);border-radius:12px;padding:10px 12px;font-size:12px;min-height:5.5em;position:relative}
+.kit-inbox .ki-d small{font:500 9.5px "JetBrains Mono";text-transform:uppercase;color:var(--k-acc);display:block;margin-bottom:4px}
+.kit-inbox .ki-d .c{display:inline-block;width:6px;height:13px;background:var(--k-acc);vertical-align:-2px;animation:kiB .8s steps(2) infinite}
+@keyframes kiB{50%{opacity:0}}
+.kit-inbox .ki-btns{display:flex;gap:6px}
+.kit-inbox .ki-btns span{border-radius:99px;padding:7px 12px;font-weight:600;font-size:11.5px;border:1px solid var(--k-line)}
+.kit-inbox .ki-btns span:first-child{background:#141210;color:#fff;border-color:#141210;transition:transform .2s,background .3s}
+.kit-inbox .ki-btns span.press{transform:scale(.94);background:#2d8a3e}
+.kit-inbox .ki-rc{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.kit-inbox .ki-rc span{font-size:10.5px;background:#141210;color:#fff;border-radius:99px;padding:4px 9px;animation:ksIn .5s both}
+@media(max-width:600px){.kit-inbox{grid-template-columns:1fr}.kit-inbox .ki-list{display:none}}
+
+/* placeholder for an asset Liam will supply */
+.kit-need{width:100%;height:100%;min-height:120px;display:grid;place-items:center;text-align:center;padding:16px;border-radius:inherit;
+  background:repeating-linear-gradient(-45deg,rgba(255,90,46,.1) 0 14px,rgba(255,90,46,.03) 14px 28px),#1d1b19;color:#f3f1ec;border:1.5px dashed rgba(255,90,46,.7)}
+.kit-need b{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#ff5a2e;margin-bottom:6px}
+.kit-need span{display:block;font:600 15px/1.25 "Archivo";max-width:26ch;margin:0 auto}
+.kit-need small{display:block;margin-top:6px;font-size:12px;color:#a8a49c}

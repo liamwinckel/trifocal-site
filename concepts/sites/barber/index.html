@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fade &amp; Co. | Demo site by Trifocal Media</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0d0d0d;--ink:#f2ede4;--mute:#8d877d;--acc:#e8402a;--line:rgba(242,237,228,.14)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.demo{background:var(--acc);color:#fff;text-align:center;font-size:12px;padding:6px;letter-spacing:.04em}
+.demo a{text-decoration:underline}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 5vw;border-bottom:1px solid var(--line)}
+.brand{font:400 26px/1 Anton;letter-spacing:.02em;text-transform:uppercase}
+.brand b{color:var(--acc);font-weight:400}
+header nav{display:flex;gap:28px;font-size:14px;color:var(--mute)}
+header .book{background:var(--ink);color:#0d0d0d;border:0;border-radius:99px;padding:11px 20px;font-weight:600;font-size:14px}
+@media(max-width:700px){header nav{display:none}}
+
+.hero{position:relative;padding:8vh 5vw 6vh;overflow:hidden}
+.hero h1{margin:0;font:400 clamp(80px,17vw,250px)/.82 Anton;text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.12s;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero h1 span:nth-child(3) i{animation-delay:.24s;color:var(--acc)}
+@keyframes up{to{transform:none}}
+.hero .side{position:absolute;right:5vw;bottom:8vh;max-width:300px;text-align:right}
+.hero .side p{color:var(--mute);margin:0 0 18px}
+.badge{position:absolute;right:8vw;top:6vh;width:150px;height:150px;animation:spin 14s linear infinite}
+.badge text{font:600 12.5px Inter;letter-spacing:.24em;fill:var(--ink);text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:800px){.hero .side{position:static;text-align:left;margin-top:30px}.badge{width:100px;height:100px;top:2vh}}
+
+.marq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0}
+.marq div{display:inline-flex;gap:40px;font:400 34px/1 Anton;text-transform:uppercase;animation:mq 22s linear infinite}
+.marq div span:nth-child(even){color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:12vh 5vw}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:16px;display:block}
+h2{margin:0 0 40px;font:400 clamp(48px,7vw,96px)/.9 Anton;text-transform:uppercase}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:0 6vw}
+.svc{display:flex;align-items:baseline;gap:14px;padding:22px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .3s}
+.svc:hover{padding-left:14px}
+.svc h3{margin:0;font:400 28px/1 Anton;text-transform:uppercase}
+.svc .dots{flex:1;border-bottom:1px dashed var(--line);transform:translateY(-6px)}
+.svc .pr{font:600 20px Inter}
+.svc small{position:absolute;left:0;bottom:4px;color:var(--mute);font-size:13px;opacity:0;transition:opacity .3s}
+.svc:hover small{opacity:1}
+@media(max-width:800px){.menu{grid-template-columns:1fr}}
+
+.bookw{display:grid;grid-template-columns:1fr 1.2fr;gap:5vw;align-items:start}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.pick button{border:1px solid var(--line);background:none;border-radius:99px;padding:10px 18px;transition:.2s}
+.pick button.on{background:var(--ink);color:#0d0d0d;border-color:var(--ink)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:20px}
+.days button{border:1px solid var(--line);background:none;border-radius:12px;padding:12px 0;display:grid;gap:2px;font-size:12px;color:var(--mute)}
+.days button b{font:400 24px Anton;color:var(--ink)}
+.days button.on{border-color:var(--acc);background:rgba(232,64,42,.12)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots button{border:1px solid var(--line);background:none;border-radius:10px;padding:12px 0;font-weight:500;transition:.2s}
+.slots button[disabled]{opacity:.25;text-decoration:line-through;cursor:default}
+.slots button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.confirm{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.confirm p{margin:0;color:var(--mute)}.confirm p b{color:var(--ink)}
+.confirm button{background:var(--acc);border:0;border-radius:99px;padding:13px 22px;color:#fff;font-weight:600}
+.done{display:none;color:#7be08b;font-weight:600}
+.confirm.ok .done{display:block}.confirm.ok button{display:none}
+@media(max-width:800px){.bookw{grid-template-columns:1fr}}
+
+.art{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.art div{aspect-ratio:4/5;border-radius:18px;position:relative;overflow:hidden;display:grid;place-items:end start;padding:18px;font:400 30px/1 Anton;text-transform:uppercase}
+.art div:nth-child(1){background:conic-gradient(from 200deg at 30% 70%,#e8402a,#2a0f0b,#e8402a)}
+.art div:nth-child(2){background:repeating-linear-gradient(135deg,#f2ede4 0 18px,#0d0d0d 18px 36px);color:#0d0d0d}
+.art div:nth-child(2) span{background:#f2ede4;padding:4px 8px}
+.art div:nth-child(3){background:radial-gradient(circle at 70% 30%,#3b3b3b,#111 70%)}
+.reveal{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+footer{padding:8vh 5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:var(--mute);font-size:14px}
+footer .brand{color:var(--ink);font-size:60px}
+</style>
+</head>
+<body>
+<div class="demo">Demo site built by <a href="/" target="_top">Trifocal Media</a>. Fade &amp; Co. is a made-up business.</div>
+<header><a class="brand" href="#">Fade<b>&amp;</b>Co.</a><nav><a href="#services">Services</a><a href="#book">Book</a><a href="#shop">The shop</a></nav><a class="book" href="#book">Book a chair</a></header>
+
+<div class="hero">
+  <svg class="badge" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="c" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text><textPath href="#c">Walk-ins welcome · Est. 2024 · Walk-ins welcome ·</textPath></text></svg>
+  <h1><span><i>Sharp</i></span><span><i>cuts.</i></span><span><i>No wait.</i></span></h1>
+  <div class="side"><p>Book your barber and your time in under a minute. Show up, sit down, walk out sharp.</p><a class="book" style="background:var(--acc);color:#fff;border-radius:99px;padding:14px 24px;font-weight:600;display:inline-block" href="#book">Pick a time →</a></div>
+</div>
+
+<div class="marq" aria-hidden="true"><div><span>Skin fades</span><span>Beard trims</span><span>Hot towel shaves</span><span>Kids cuts</span><span>Line-ups</span><span>Skin fades</span><span>Beard trims</span><span>Hot towel shaves</span><span>Kids cuts</span><span>Line-ups</span></div></div>
+
+<section id="services">
+  <span class="eyebrow">Services</span>
+  <h2 class="reveal">The menu</h2>
+  <div class="menu reveal">
+    <div class="svc"><h3>Skin fade</h3><span class="dots"></span><span class="pr">$40</span><small>45 minutes, wash included</small></div>
+    <div class="svc"><h3>Classic cut</h3><span class="dots"></span><span class="pr">$35</span><small>Scissors or clippers</small></div>
+    <div class="svc"><h3>Beard sculpt</h3><span class="dots"></span><span class="pr">$25</span><small>Hot towel and razor line</small></div>
+    <div class="svc"><h3>Cut + beard</h3><span class="dots"></span><span class="pr">$55</span><small>The full reset</small></div>
+    <div class="svc"><h3>Hot shave</h3><span class="dots"></span><span class="pr">$45</span><small>Straight razor, two towels</small></div>
+    <div class="svc"><h3>Kids cut</h3><span class="dots"></span><span class="pr">$25</span><small>Under 12</small></div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="bookw">
+    <div class="reveal"><span class="eyebrow">Online booking</span><h2>Grab a chair</h2><p style="color:var(--mute);max-width:36ch">Pick a barber, a day and a time. You’ll get a text reminder the morning of.</p></div>
+    <div class="reveal">
+      <div class="pick" id="barbers"><button class="on">Any barber</button><button>Marcus</button><button>Dev</button><button>Ali</button></div>
+      <div class="days" id="days"></div>
+      <div class="slots" id="slots"></div>
+      <div class="confirm" id="confirm"><p id="sum">Pick a time to continue</p><button id="go">Confirm</button><span class="done">Booked. See you then.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <span class="eyebrow">The shop</span>
+  <h2 class="reveal">Built for regulars</h2>
+  <div class="art reveal"><div>Four chairs</div><div><span>Open late</span></div><div>Free parking</div></div>
+</section>
+
+<footer><span class="brand">Fade&amp;Co.</span><span>Demo address · Open Tue to Sat, 10 to 8</span></footer>
+
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(r => io.observe(r));
+
+  // booking widget
+  const days = document.getElementById("days"), slots = document.getElementById("slots"), sum = document.getElementById("sum"), conf = document.getElementById("confirm");
+  const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], times = ["10:00", "11:00", "12:30", "1:30", "3:00", "4:00", "5:30", "7:00"];
+  let day = 0, time = null, barber = "Any barber";
+  const now = new Date();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(now); d.setDate(now.getDate() + i);
+    const b = document.createElement("button"); b.innerHTML = `${names[d.getDay()]}<b>${d.getDate()}</b>`; b.dataset.i = i;
+    b.onclick = () => { day = i; time = null; draw(); }; days.append(b);
+  }
+  const draw = () => {
+    [...days.children].forEach((b, i) => b.classList.toggle("on", i === day));
+    slots.innerHTML = "";
+    times.forEach((t, k) => {
+      const b = document.createElement("button"); b.textContent = t;
+      if ((k * 7 + day * 3) % 5 === 0) b.disabled = true;      // a few taken slots
+      b.classList.toggle("on", t === time);
+      b.onclick = () => { time = t; draw(); }; slots.append(b);
+    });
+    conf.classList.remove("ok");
+    sum.innerHTML = time ? `<b>${barber}</b>, ${days.children[day].textContent.replace(/(\d+)/, " $1")} at <b>${time}</b>` : "Pick a time to continue";
+  };
+  document.querySelectorAll("#barbers button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#barbers button").forEach(x => x.classList.remove("on")); b.classList.add("on"); barber = b.textContent; draw();
+  });
+  document.getElementById("go").onclick = () => { if (time) conf.classList.add("ok"); };
+  draw();
+
+  // ?tour: scroll through and use the booking widget on its own, for previews inside other pages
+  if (location.search.includes("tour")) {
+    document.querySelector(".demo").style.display = "none";
+    const se = document.scrollingElement;
+    const steps = [
+      () => se.scrollTo({ top: 0, behavior: "smooth" }),
+      () => se.scrollTo({ top: document.getElementById("services").offsetTop - 20, behavior: "smooth" }),
+      () => se.scrollTo({ top: document.getElementById("book").offsetTop - 20, behavior: "smooth" }),
+      () => days.children[2].click(),
+      () => slots.querySelector("button:not([disabled]):nth-child(n+3)").click(),
+      () => document.getElementById("go").click(),
+      () => se.scrollTo({ top: document.getElementById("shop").offsetTop - 20, behavior: "smooth" }),
+    ];
+    let k = 0; setInterval(() => { steps[k % steps.length](); k++; }, 1700);
+  }
+})();
+</script>
+</body>
+</html>
