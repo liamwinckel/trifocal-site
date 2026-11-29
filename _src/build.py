@@ -144,7 +144,7 @@ GROUPS = [("V1", "Make", "We shoot, edit and design."),
 
 
 # ---------------------------------------------------------------- shell
-def head(title, desc, path, image="/assets/media/reel-wide.jpg"):
+def head(title, desc, path, image="/assets/media/reel-wide.jpg", extra="", body=""):
     return f'''<!DOCTYPE html>
 <html lang="en-CA">
 <head>
@@ -164,8 +164,8 @@ def head(title, desc, path, image="/assets/media/reel-wide.jpg"):
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="/assets/tf.css">
 <script src="/assets/tf.js" defer></script>
-</head>
-<body>
+{extra}</head>
+<body{f' class="{body}"' if body else ''}>
 '''
 
 
@@ -255,83 +255,81 @@ CLIENTS = ["Pearson Education", "CHEO", "Ontario Telemedicine Network", "J. J. M
 
 
 def home():
-    tracks = ""
-    for tag, group, line in GROUPS:
-        rows = "".join(
-            f'<a class="svc" href="/{k}/"><strong>{s["name"]}<span class="arrow" aria-hidden="true">→</span></strong><span>{e(s["line"])}</span></a>'
-            for k, s in SERVICES.items() if s["group"] == group)
-        tracks += f'<div class="track"><header><h3>{group}</h3><span class="tag">{tag}</span></header><p class="sr-only">{line}</p>{rows}</div>'
-    clients = "".join(f"<li><span>{e(c)}</span></li>" for c in CLIENTS)
-    body = head("Trifocal Media: video production and social media, Ottawa",
-                "Ottawa video studio that shoots and edits brand films, ads and reels, then runs the social accounts, marketing and websites they live on.",
-                "/")
+    """The home page: a camera flies forward through the business, one chapter per stop (assets/fly.js)."""
+    def el(s, x, y, z, inner, cls="", attrs=""):
+        return f'<div class="el{(" " + cls) if cls else ""}" data-s="{s}" data-x="{x}" data-y="{y}" data-z="{z}"{attrs}>{inner}</div>\n'
+
+    def vid(fid):
+        return f'<video src="/assets/media/{fid}-preview.mp4" poster="/assets/media/{fid}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>'
+
+    def chip(label, text):
+        return f'<div class="chip"><span class="mono">{label}</span>{e(text)}</div>'
+
+    w = ""
+    # 0 intro
+    w += el(0, 0, 2, -1000, '<div class="shot" style="width:min(2200px,170vw);aspect-ratio:16/9;opacity:.42;border-radius:28px"><video src="/assets/media/reel-wide.mp4" poster="/assets/media/reel-wide.jpg" muted loop playsinline aria-hidden="true"></video></div>', "backdrop")
+    w += el(0, 0, 0, 0, '<span class="mono kick">Trifocal Media · Ottawa · since 2018</span><h1 class="disp">Your whole marketing department.</h1>'
+            '<p class="lead">Video, design, social, ads, websites and automation from one team, for businesses across North America. Scroll to fly through the house.</p>', "txt")
+    # 1 make
+    w += el(1, 0, 0, 0, '<span class="mono kick">01 · Production and design</span><h2 class="disp">We <em>make</em> it.</h2>'
+            '<p class="lead">Brand films, ads and reels shot in 4K with drones and stabilizers. Logos and brand kits to match.</p>'
+            '<p class="lead" style="margin-top:10px"><a class="link" href="/production/">Video production</a> · <a class="link" href="/design/">Graphic design</a></p>', "txt")
+    w += el(1, -34, -22, -300, '<div class="shot" style="width:clamp(220px,24vw,380px);aspect-ratio:3/2"><img src="/assets/media/glam-drone.jpg" alt="Aerial shot of a Glam Detailing job"></div>')
+    w += el(1, 33, -18, -500, f'<div class="shot" style="width:clamp(240px,28vw,440px);aspect-ratio:16/9">{vid("81a356e9")}</div>')
+    w += el(1, -30, 26, -450, '<div class="shot" style="width:clamp(160px,15vw,240px);aspect-ratio:4/5"><img src="/assets/media/bbq-portrait.jpg" alt="Canadian BBQ Boys on a shoot"></div>')
+    w += el(1, 31, 25, -250, '<div class="shot" style="width:clamp(200px,20vw,320px);aspect-ratio:3/2"><img src="/assets/media/realty-cheque.jpg" alt="Your Home Sold Guaranteed Realty event"></div>')
+    # 2 post
+    w += el(2, 0, -31, 0, '<span class="mono kick">02 · Social media</span><h2 class="disp">We <em>post</em> it.</h2>'
+            '<p class="lead" style="margin-top:10px"><a class="link" href="/management/">Social media management</a></p>', "txt")
+    w += el(2, -22, 10, -350, f'<div class="phone">{vid("f05ef31c")}</div>')
+    w += el(2, 0, 14, -150, f'<div class="phone">{vid("4f3fcfde")}</div>')
+    w += el(2, 22, 10, -350, f'<div class="phone">{vid("ac870aaa")}</div>')
+    w += el(2, -27, -14, -60, chip("Scheduled", "One shoot becomes a month of posts for Instagram, TikTok and YouTube Shorts."))
+    w += el(2, 36, 33, -160, chip("Replied", "Comments and messages answered in your voice."))
+    # 3 grow
+    w += el(3, 0, -27, 0, '<span class="mono kick">03 · Ads and marketing</span><h2 class="disp">We <em>grow</em> it.</h2>'
+            '<p class="lead">Paid social, search, SEO and email. We read the numbers every month and move the money to what works.</p>'
+            '<p class="lead" style="margin-top:10px"><a class="link" href="/marketing/">Marketing and ads</a></p>', "txt")
+    w += el(3, -24, 17, -300, f'<div class="ad"><div class="hd"><i></i><div>Canadian BBQ Boys<small>Sponsored</small></div></div><div class="im">{vid("200c955c")}</div><div class="ft">Promo code CANADIANBBQ<b>Book now</b></div></div>')
+    w += el(3, 24, 19, -420, '<div class="ad"><div class="hd"><i style="background:#2f6f5e"></i><div>Your business<small>Sponsored</small></div></div><div class="im"><img src="/assets/media/realty-team.jpg" alt=""></div><div class="ft">Your offer, in front of buyers<b>Book now</b></div></div>')
+    # 4 build
+    w += el(4, 0, -32, 0, '<span class="mono kick">04 · Websites</span><h2 class="disp">We <em>build</em> it.</h2>', "txt")
+    w += el(4, 0, 8, -300, '<div class="browser"><div class="bar"><i></i><i></i><i></i><span>trifocalmedia.com</span></div><div class="vp"><video src="/assets/media/reel-wide.mp4" poster="/assets/media/reel-wide.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div class="h">Built, hosted and kept running.</div></div></div>')
+    w += el(4, -38, 24, -600, chip("Hosting", "We host it and keep it fast. You bring the domain."))
+    w += el(4, 38, -10, -700, '<div class="chip"><span class="mono">AI assistant</span>Answers questions and collects leads while you’re busy. <a class="link" href="/development/">Websites</a></div>')
+    # 5 automate
+    w += el(5, 0, 0, 0, '<span class="mono kick">05 · Automation</span><h2 class="disp">Then it <em>runs itself.</em></h2>'
+            '<p class="lead">AI that answers emails, sorts paperwork and posts on schedule, set up and looked after by us.</p>'
+            '<p class="lead" style="margin-top:10px"><a class="link" href="/automation/">AI automation</a></p>', "txt")
+    w += el(5, -30, -26, -300, chip("Email", "Replies to common questions drafted for you to approve."))
+    w += el(5, 32, -22, -500, chip("Bookkeeping", "Receipts sorted into expenses, with the sales tax split out."))
+    w += el(5, -28, 28, -650, chip("Calendar", "New bookings added to your schedule automatically."))
+    w += el(5, 30, 26, -250, chip("Social", "Next week’s posts queued across every platform."))
+    # 6 clients fly past, then the call to book
+    for n, x, y, z in [("Pearson Education", -26, -20, 1900), ("CHEO", 27, -16, 1600), ("Fulford Academy", -28, 18, 1300),
+                       ("Ontario Telemedicine Network", 22, 22, 1000), ("Twilight Technologies", -20, -26, 700), ("Capital Barber Shop", 24, -24, 400)]:
+        w += el(6, x, y, z, f'<div class="client">{e(n)}</div>', attrs=" data-flyby")
+    w += el(6, 0, 0, 0, '<span class="mono kick">Free 30-minute call</span><h2 class="disp">Let’s build yours.</h2>'
+            '<p class="lead">Tell us what you sell. We’ll come back with a plan for the video, the posts, the ads and the site.</p>'
+            f'<div class="btn-row on-dark"><a class="btn btn--rec" href="{BOOK}"><span class="dot" aria-hidden="true"></span>Book a free call</a><a class="btn btn--line" href="/our-work/">Watch the work</a></div>', "txt")
+
+    body = head("Trifocal Media: marketing house in Ottawa for video, social, ads and websites",
+                "Trifocal Media is an Ottawa marketing house: video production, design, social media, ads, websites and AI automation from one team.",
+                "/",
+                extra='<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("fly-on")</script>\n'
+                      '<link rel="stylesheet" href="/assets/fly.css">\n<script src="/assets/fly.js" defer></script>\n',
+                body="fly")
     body += nav("/")
-    body += f'''<main id="top">
-<section class="hero" aria-label="Showreel">
-  <div class="hero__film">
-    <img class="wide" src="/assets/media/reel-wide.jpg" alt="" fetchpriority="high">
-    <img class="tall" src="/assets/media/reel-tall.jpg" alt="">
-    <video class="wide" muted loop playsinline preload="none" poster="/assets/media/reel-wide.jpg" data-src="/assets/media/reel-wide.mp4" data-cuts='{json.dumps(CUTS_WIDE)}' aria-hidden="true"></video>
-    <video class="tall" muted loop playsinline preload="none" poster="/assets/media/reel-tall.jpg" data-src="/assets/media/reel-tall.mp4" data-cuts='{json.dumps(CUTS_TALL)}' aria-hidden="true"></video>
-  </div>
-  <div class="hud"><div class="wrap"><span class="mono"><span class="rec" aria-hidden="true"></span>Reel <span data-timecode>00:00:00:00</span></span></div></div>
-  <div class="hero__foot"><div class="wrap"><span class="mono now" data-now aria-hidden="true"></span><button class="pause" type="button" aria-pressed="false" aria-label="Pause the reel"></button></div></div>
-  <div class="wrap hero__body enter">
-    <h1>An Ottawa video studio that also runs your socials</h1>
-    <p class="lead">We plan, shoot and edit the video, then post it, run the ads and answer the comments. For businesses across North America since 2018.</p>
-    <div class="btn-row on-dark"><a class="btn btn--rec" href="{BOOK}"><span class="dot" aria-hidden="true"></span>Book a free call</a><a class="btn btn--line" href="#work">Watch the work</a></div>
-  </div>
-</section>
-
-<section class="section ground-night" id="work"><div class="wrap">
-  <div class="head"><span class="tag">Selected films</span><h2>Recent work. <span class="muted">Press play for sound.</span></h2></div>
-  {films(["81a356e9", "99eb98d7", "f05ef31c", "4f3fcfde", "ac870aaa", "bf5150f4"])}
-  <p class="more"><a class="btn btn--line" href="/our-work/">See all 15 films <span class="arrow" aria-hidden="true">→</span></a></p>
-</div></section>
-
-<section class="section" id="clients"><div class="wrap">
-  <div class="head"><span class="tag">Clients</span><h2 class="sr-only">Clients we have worked with</h2></div>
-  <ul class="clients">{clients}</ul>
-  <p class="clients-note">A hospital, a school, a publisher, a barber shop and a BBQ cleaning crew. Results aren’t reserved for big brands with big budgets.</p>
-</div></section>
-
-<section class="section ground-alt" id="services"><div class="wrap">
-  <div class="head"><span class="tag">Services</span><h2>Six services, one team. <span class="muted">Start with one, add the rest when it pays.</span></h2></div>
-  <div class="tracks">{tracks}</div>
-</div></section>
-
-<section class="section" id="process"><div class="wrap">
-  <div class="head"><span class="tag">Process</span><h2>How a shoot runs, start to finish</h2></div>
-  <div class="timeline" role="list">
-    <div class="ruler" aria-hidden="true"><span>00:00:00:00</span><span>00:00:08:00</span><span>00:00:16:00</span><span>00:00:24:00</span></div>
-    <div class="step-col" role="listitem"><div class="clip clip--1" aria-hidden="true">Concept</div><div class="step"><h3>Concept</h3><p>One call to agree what the video has to do and who it’s for, then a written plan of what we film.</p></div></div>
-    <div class="step-col" role="listitem"><div class="clip clip--2" aria-hidden="true">Filming</div><div class="step"><h3>Filming</h3><p>We shoot in 4K with drones and motorized stabilizers, at your place or on location.</p></div></div>
-    <div class="step-col" role="listitem"><div class="clip clip--3" aria-hidden="true">Editing</div><div class="step"><h3>Editing</h3><p>Shot selection, sound design, custom motion graphics and a full colour grade.</p></div></div>
-    <div class="step-col" role="listitem"><div class="clip clip--4" aria-hidden="true">Delivery</div><div class="step"><h3>Delivery</h3><p>Cut for every place it runs: vertical for Reels and TikTok, wide for YouTube, short for ads.</p></div></div>
-  </div>
-  <div class="stills">
-    <figure class="s-a"><img src="/assets/media/bbq-portrait.jpg" alt="Canadian BBQ Boys cleaning a grill on a client’s deck" loading="lazy"></figure>
-    <figure class="s-b"><img src="/assets/media/glam-drone.jpg" alt="Aerial shot of the Glam Detailing tent and car on a driveway" loading="lazy"></figure>
-    <figure class="s-c"><img src="/assets/media/barber-cut.jpg" alt="A cut in progress at Capital Barber Shop" loading="lazy"></figure>
-    <figure class="s-d"><img src="/assets/media/fulford-class.jpg" alt="Students in class at Fulford Academy" loading="lazy"></figure>
-    <figure class="s-e"><img src="/assets/media/nac-hall.jpg" alt="Guests at an evening event in a glass hall" loading="lazy"></figure>
-  </div>
-</div></section>
-
-<section class="section ground-alt" id="about"><div class="wrap">
-  <div class="split">
-    <div class="split__text">
-      <span class="tag">About</span>
-      <h2>A video company that grew into an agency</h2>
-      <p class="big">Trifocal started in Ottawa in 2018 as a small video production company.</p>
-      <p>Clients kept asking for what came after the video: someone to post it, run the ads, build the website it lives on. So now we do that too, for businesses big and small across North America.</p>
-      <dl class="facts"><div><dt>Since</dt><dd>2018</dd></div><div><dt>Based in</dt><dd>Ottawa</dd></div><div><dt>Works across</dt><dd>North America</dd></div></dl>
-      <p><a class="link" href="/company/">More about Trifocal <span class="arrow" aria-hidden="true">→</span></a></p>
-    </div>
-    <figure class="split__pic"><img src="/assets/media/barber-chair.jpg" alt="A client in the chair at Capital Barber Shop during a shoot" loading="lazy"></figure>
-  </div>
-</div></section>
+    body += f'''<nav class="chapters" aria-label="Chapters"></nav>
+<div class="mono depth" aria-hidden="true">Depth <span class="dv">0000</span> m</div>
+<div class="mono hint" aria-hidden="true">Scroll to fly through ↓</div>
+<div class="glow" aria-hidden="true"></div>
+<main id="top">
+<div class="stage"><div class="world">
+{w}</div></div>
+<div class="runway" aria-hidden="true"></div>
 </main>
+<div class="grain" aria-hidden="true"></div>
 '''
     body += closing()
     write("/", body)
