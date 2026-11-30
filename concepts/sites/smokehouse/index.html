@@ -68,6 +68,7 @@ h2 em{font-style:normal;color:var(--acc)}
 .ticket.ok button{background:#2d8a3e}
 @media(max-width:760px){.res{grid-template-columns:1fr}}
 footer{padding:8vh 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--mute);font-size:14px}
+.kit-paused *,.kit-paused *::before,.kit-paused *::after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -105,21 +106,28 @@ footer{padding:8vh 5vw;display:flex;justify-content:space-between;flex-wrap:wrap
 
 <script>
 (() => {
+  // when shown inside another page, that page pauses us while we are off screen
+  window.kitPaused = false;
+  addEventListener("message", e => { if (e.data && e.data.kit) { window.kitPaused = e.data.kit === "pause"; document.documentElement.classList.toggle("kit-paused", window.kitPaused); } });
+
   // embers drifting up
   const c = document.getElementById("embers"), x = c.getContext("2d");
   let W, H, P = [];
-  const size = () => { W = c.width = c.offsetWidth * devicePixelRatio; H = c.height = c.offsetHeight * devicePixelRatio; };
+  const dpr = Math.min(1.5, devicePixelRatio);
+  const size = () => { W = c.width = c.offsetWidth * dpr; H = c.height = c.offsetHeight * dpr; };
+  let heroOn = true; new IntersectionObserver(es => (heroOn = es[0].isIntersecting)).observe(c);
   size(); addEventListener("resize", size);
-  for (let i = 0; i < 70; i++) P.push({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + .6, v: Math.random() * .0016 + .0006, w: Math.random() * 6 });
+  for (let i = 0; i < 45; i++) P.push({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + .6, v: Math.random() * .0016 + .0006, w: Math.random() * 6 });
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const tick = t => {
+    requestAnimationFrame(tick);
+    if (window.kitPaused || !heroOn || document.hidden) return;
     x.clearRect(0, 0, W, H);
     for (const p of P) {
       if (!still) { p.y -= p.v; if (p.y < -.05) { p.y = 1.05; p.x = Math.random(); } }
       const px = (p.x + Math.sin(t / 900 + p.w) * .01) * W, py = p.y * H, a = Math.min(1, p.y * 1.4);
-      x.fillStyle = `rgba(255,${120 + p.w * 15 | 0},40,${a})`; x.beginPath(); x.arc(px, py, p.r * devicePixelRatio, 0, 7); x.fill();
+      x.fillStyle = `rgba(255,${120 + p.w * 15 | 0},40,${a})`; x.beginPath(); x.arc(px, py, p.r * dpr, 0, 7); x.fill();
     }
-    requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 
@@ -166,7 +174,7 @@ footer{padding:8vh 5vw;display:flex;justify-content:space-between;flex-wrap:wrap
       () => se.scrollTo({ top: document.getElementById("reserve").offsetTop - 20, behavior: "smooth" }),
       () => { ppl = 4; upd(); }, () => times.children[3].click(), () => document.getElementById("hold").click(),
     ];
-    setInterval(() => { steps[k % steps.length](); k++; }, 1500);
+    setInterval(() => { if (window.kitPaused) return; steps[k % steps.length](); k++; }, 1500);
   }
 })();
 </script>

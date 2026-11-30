@@ -58,8 +58,11 @@
 .kit-ads .ka-chips span{border:1px solid var(--k-line);border-radius:99px;padding:3px 8px;font-size:10.5px}
 .kit-ads .ka-chips span.on{background:#141210;color:#fff;border-color:#141210}
 .kit-ads .ka-bud{height:6px;border-radius:9px;background:#eee;position:relative}.kit-ads .ka-bud i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--k-acc);transition:width 1s}
-.kit-ads .ka-row{display:flex;justify-content:space-between;font-size:11px}
-@media(max-width:600px){.kit-ads{grid-template-columns:1fr;grid-template-rows:1.3fr 1fr}.kit-ads .ka-chips{display:none}}
+.kit-ads .ka-row{display:flex;justify-content:space-between;gap:8px;font-size:11px;min-width:0}.kit-ads .ka-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kit-ads .ka-row b{flex:none}
+.kit-ads.narrow{gap:8px;padding:10px}
+.kit-ads.narrow .ka-aud,.kit-ads.narrow .ka-chips,.kit-ads.narrow .ka-row span{display:none}
+.kit-ads.narrow .ka-v{font-size:11px;padding:6px 7px}
+.kit-ads.narrow .ka-hl{font-size:11.5px}
 
 /* inbox: replies drafted by the assistant, waiting for a yes */
 .kit-inbox{width:100%;height:100%;display:grid;grid-template-columns:.9fr 1.3fr;background:var(--k-paper);border-radius:16px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.3)}

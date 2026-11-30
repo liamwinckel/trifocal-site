@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/concepts/kit/kit.css">
+<link rel="stylesheet" href="/concepts/kit/kit.css?v=3">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 :root{--bg:#0b0b0c;--ink:#f3f1ec;--mute:#bdb8af;--acc:#ff5a2e;--gut:clamp(18px,4vw,56px)}
@@ -21,8 +21,8 @@ a{color:inherit;text-decoration:none}
 .logo{display:flex;align-items:center;gap:10px;font:600 17px/1 "Archivo";font-variation-settings:"wdth" 112}
 .logo svg{width:28px;fill:currentColor}
 .nav .cta{margin-left:auto;background:var(--acc);color:#111;border-radius:99px;padding:11px 18px;font-size:15px;font-weight:600;transition:background .3s,color .3s}
-.nav{transition:background .3s}.solid-nav .nav{background:rgba(12,12,13,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.at-end .nav{color:#111;background:none;backdrop-filter:none}.at-end .nav .cta{background:#111;color:#f3f1ec}.at-end .chap span{color:rgba(17,17,17,.5)}.at-end .chap span.on{color:#111}
+.nav{transition:background .3s}.solid-nav .nav{background:rgba(12,12,13,.92)}
+.at-end .nav{color:#111;background:none}.at-end .nav .cta{background:#111;color:#f3f1ec}.at-end .chap span{color:rgba(17,17,17,.5)}.at-end .chap span.on{color:#111}
 
 .runway{height:calc(var(--n, 7) * 115vh)}
 .scene{position:fixed;inset:0;overflow:hidden;visibility:hidden;will-change:transform,clip-path}
@@ -37,7 +37,7 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
 .copy p{margin:20px 0 0;color:var(--mute);font-size:clamp(16px,1.35vw,19px);max-width:40ch}
 .copy .more{display:inline-block;margin-top:18px;border-bottom:1px solid var(--acc);padding-bottom:2px;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{background:rgba(243,241,236,.1);border:1px solid rgba(243,241,236,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.35;max-width:250px}
+.chip{background:rgba(20,20,22,.72);border:1px solid rgba(243,241,236,.2);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.35;max-width:250px}
 .chip b{display:block;font:500 11px "JetBrains Mono";letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
 .minis{display:flex;gap:10px;margin-top:24px}
 .minis div{width:clamp(70px,7vw,104px);aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#222;box-shadow:0 20px 40px rgba(0,0,0,.4)}
@@ -76,7 +76,7 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
 .sitebg iframe{position:absolute;left:0;top:0;width:1280px;border:0;transform-origin:0 0;pointer-events:none}
 .appbg{background:#e9e5dd;overflow:hidden}
 .appbg .scaler{position:absolute;left:50%;top:50%;width:760px;height:460px}
-.glass{background:rgba(12,12,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(243,241,236,.14);border-radius:22px;padding:clamp(20px,2.6vw,36px)}
+.glass{background:rgba(12,12,13,.9);border:1px solid rgba(243,241,236,.14);border-radius:22px;padding:clamp(20px,2.6vw,36px)}
 .glass h2{font-size:clamp(44px,5.6vw,96px)}
 @media(max-width:800px){.fg .glass{margin-top:8px}}
 
@@ -209,7 +209,7 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
 <div class="mono hint" aria-hidden="true">Scroll to step through ↓</div>
 <div class="prog" aria-hidden="true"><i></i></div>
 
-<script src="/concepts/kit/kit.js"></script>
+<script src="/concepts/kit/kit.js?v=3"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -270,14 +270,22 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
 
 
   const len = () => document.documentElement.scrollHeight - innerHeight;
-  let cam = scrollY / Math.max(1, len()) * (N - 1), last = -1;
+  let cam = scrollY / Math.max(1, len()) * (N - 1), last = -1, dirty = true, docLen = len();
+  addEventListener("resize", () => { dirty = true; docLen = len(); });
+  addEventListener("load", () => { dirty = true; docLen = len(); });
+  const progBar = $(".prog i"), hint = $(".hint"), siteScene = site.closest(".scene");
+  // the demo site only runs while its scene shows
+  setInterval(() => { if (site.src) try { site.contentWindow.postMessage({ kit: siteScene.style.visibility !== "hidden" && !document.hidden ? "play" : "pause" }, "*"); } catch (e) {} }, 400);
 
   const show = (el, on) => { el.style.visibility = on ? "visible" : "hidden"; };
   const reset = s => { s.style.transform = ""; s.style.clipPath = ""; s.style.webkitMaskImage = s.style.maskImage = "";
                        $(".bg", s).style.transform = ""; $(".bg", s).style.transformOrigin = ""; $(".fg", s).style.opacity = ""; $(".fg", s).style.transform = ""; };
 
   const frame = () => {
-    const target = clamp(scrollY / Math.max(1, len())) * (N - 1);
+    requestAnimationFrame(frame);
+    const target = clamp(scrollY / Math.max(1, docLen)) * (N - 1);
+    if (cam === target && !dirty) return;                   // settled: nothing to redraw
+    dirty = false;
     cam += (target - cam) * .12; if (Math.abs(target - cam) < .0005) cam = target;
     const W = innerWidth, H = innerHeight;
     const i = Math.min(N - 1, Math.floor(cam + 1e-3)), u = Math.max(0, cam - i);
@@ -332,11 +340,10 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
 
     const st = Math.round(cam);
     if (st !== last) { last = st; marks.forEach((m, j) => m.classList.toggle("on", j === st)); }
-    $(".prog i").style.transform = `scaleX(${cam / (N - 1)})`;
-    $(".hint").style.opacity = cam > .15 ? 0 : 1;
+    progBar.style.transform = `scaleX(${cam / (N - 1)})`;
+    hint.style.opacity = cam > .15 ? 0 : 1;
     document.documentElement.classList.toggle("at-end", cam > N - 1.12);
     document.documentElement.classList.toggle("solid-nav", cam > 3.6 && cam <= N - 1.12);
-    requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
 })();

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/concepts/kit/kit.css">
+<link rel="stylesheet" href="/concepts/kit/kit.css?v=3">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 :root{--cream:#efe9df;--ink:#141210;--mute:#6f6a62;--acc:#ff5a2e;--gut:clamp(18px,4vw,56px)}
@@ -75,7 +75,10 @@ a{color:inherit;text-decoration:none}
 .stack .intro{padding:60px 0 50px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 .stack .intro h2{margin:0;font:400 clamp(44px,6vw,96px)/.95 "Instrument Serif";letter-spacing:-.02em;max-width:14ch}
 .stack .intro h2 em{color:var(--acc)}
-.card{position:sticky;top:calc(80px + var(--i) * 16px);height:min(78vh,720px);margin-bottom:6vh;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;transform-origin:50% 0;will-change:transform}
+.deckwrap{position:relative;height:calc(5 * 80vh + 100vh)}
+.deck{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--ch:min(72vh,680px)}
+.card{position:absolute;left:0;right:0;top:max(84px,calc(50% - var(--ch) / 2 + 30px));height:var(--ch);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;transform-origin:50% 0;transform:translate3d(0,110vh,0);visibility:hidden;box-shadow:0 -18px 50px rgba(20,18,16,.18);backface-visibility:hidden}
+.card:first-child{transform:none;visibility:visible}
 .card .txt{padding:clamp(24px,3.5vw,52px);display:flex;flex-direction:column;gap:18px}
 .card .num{font:500 13px "JetBrains Mono";opacity:.7}
 .card h3{margin:auto 0 0;font:800 clamp(44px,6vw,104px)/.88 "Archivo";font-variation-settings:"wdth" 70;letter-spacing:-.03em;text-transform:uppercase}
@@ -83,14 +86,15 @@ a{color:inherit;text-decoration:none}
 .card .go{display:inline-flex;align-items:center;gap:10px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:3px;align-self:start}
 .card .pic{position:relative;margin:14px;border-radius:12px;overflow:hidden}
 .card .pic>img,.card .pic>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
-@media(max-width:800px){.card{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:min(82vh,700px)}.card .txt{gap:12px}.card h3{margin-top:8px}.card .pic{margin:0 12px 12px}}
+.card .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3}
+@media(max-width:800px){.deck{--ch:min(calc(100svh - 124px),680px)}.card{top:108px;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.card p{font-size:15px}.card .txt{gap:12px}.card h3{margin-top:8px}.card .pic{margin:0 12px 12px}}
 
 
 /* kit widgets inside cards */
 .card .pic{background:rgba(0,0,0,.06)}
 .card .pic>[data-kit]{position:absolute;inset:0}
-.card .pic>.kitbox{inset:5%}
+.card .pic>.kitbox{inset:5% auto auto 5%;width:90%;height:90%}
+.card .pic>.kitbox.is-phone{left:50%;translate:-50% 0;width:auto}
 .card .pic .kit-need{border-radius:12px}
 
 /* websites: a big screen that stands up as it scrolls in */
@@ -142,6 +146,7 @@ footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin
 .still .hero svg.mask,.still .hero .top,.still .hero .bot{display:none}
 .still .hero .over,.still .hero .shade{opacity:1}
 .still .manifesto p .w{opacity:1}
+.still .deckwrap{height:auto}.still .deck{position:static;height:auto;overflow:visible;display:grid;gap:24px}.still .card{position:relative;top:auto;transform:none;visibility:visible}
 .still .feed{height:auto;padding:90px 0}.still .feed .pin{position:static;height:auto}.still .track{overflow-x:auto}.still .feed .bar{display:none}
 </style>
 </head>
@@ -155,8 +160,8 @@ footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin
 <main>
 <section class="hero">
   <div class="pin">
-    <video class="wide" src="/assets/media/reel-wide.mp4" poster="/assets/media/reel-wide.jpg" muted loop playsinline autoplay></video>
-    <video class="tall" src="/assets/media/reel-tall.mp4" poster="/assets/media/reel-tall.jpg" muted loop playsinline autoplay></video>
+    <video class="wide" src="/assets/media/reel-wide.mp4" poster="/assets/media/reel-wide.jpg" muted loop playsinline preload="none"></video>
+    <video class="tall" src="/assets/media/reel-tall.mp4" poster="/assets/media/reel-tall.jpg" muted loop playsinline preload="none"></video>
     <div class="shade"></div>
     <svg class="mask" aria-hidden="true">
       <defs><mask id="word" maskUnits="userSpaceOnUse"><rect id="mrect" width="100%" height="100%" fill="#fff"/><text id="wtext" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="#000">TRIFOCAL</text></mask></defs>
@@ -199,12 +204,14 @@ footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin
 
 <section class="stack" id="departments">
   <div class="intro"><h2>Six departments. <em>One phone number.</em></h2><span class="mono" style="color:var(--mute)">Scroll to stack</span></div>
+  <div class="deckwrap"><div class="deck">
   <article class="card" style="--i:0;background:#141210;color:#efe9df"><div class="txt"><span class="num">01 / 06</span><h3>Video</h3><p>Brand films, ads, events and reels. Shot in 4K with drones and stabilizers, cut in-house.</p><a class="go" href="/production/">Video production →</a></div><div class="pic"><div data-kit="need" data-need="A1"></div></div><div class="dim"></div></article>
   <article class="card" style="--i:1;background:#d9d1c3"><div class="txt"><span class="num">02 / 06</span><h3>Design</h3><p>Logos, brand kits, thumbnails and motion graphics that match the footage.</p><a class="go" href="/design/">Graphic design →</a></div><div class="pic"><div data-kit="need" data-need="A2"></div></div><div class="dim"></div></article>
   <article class="card" style="--i:2;background:#ff5a2e"><div class="txt"><span class="num">03 / 06</span><h3>Social</h3><p>One shoot becomes a month of posts. We schedule them, post them and answer the comments.</p><a class="go" href="/management/">Social media management →</a></div><div class="pic"><div class="kitbox" data-kit="social" data-imgs="glam-van.jpg,bbq-yard.jpg,barber-cut.jpg,fulford-class.jpg,fulford-park.jpg,realty-cheque.jpg,bbq-grill.jpg,37d40b8d.jpg,654c072f.jpg"></div></div><div class="dim"></div></article>
   <article class="card" style="--i:3;background:#1f3b33;color:#efe9df"><div class="txt"><span class="num">04 / 06</span><h3>Ads</h3><p>Paid social, search and email. We test the headlines, watch the numbers every month and move the money to what works.</p><a class="go" href="/marketing/">Marketing and ads →</a></div><div class="pic"><div class="kitbox" data-kit="ads" data-media="0c7c7dc4-preview.mp4" data-name="Trifocal Media" data-site="trifocalmedia.com" data-heads="One shoot, a month of content|Video, social and ads from one team|Book a free 30-minute call"></div></div><div class="dim"></div></article>
   <article class="card" style="--i:4;background:#2b2f66;color:#efe9df"><div class="txt"><span class="num">05 / 06</span><h3>Websites</h3><p>Fast sites that work as well on a phone as on a laptop. Hosted and kept running by us.</p><a class="go" href="/development/">Websites →</a></div><div class="pic"><div class="kitbox" data-kit="browser" data-device="phone" data-sites="smokehouse"></div></div><div class="dim"></div></article>
   <article class="card" style="--i:5;background:#efe9df;box-shadow:inset 0 0 0 1px rgba(20,18,16,.2)"><div class="txt"><span class="num">06 / 06</span><h3>Automation</h3><p>AI that drafts your email replies, sorts receipts and books appointments. You just approve.</p><a class="go" href="/automation/">AI automation →</a></div><div class="pic"><div class="kitbox" data-kit="inbox"></div></div><div class="dim"></div></article>
+  </div></div>
 </section>
 
 <section class="sites" id="sites">
@@ -246,7 +253,7 @@ footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin
 </section>
 </main>
 
-<script src="/concepts/kit/kit.js"></script>
+<script src="/concepts/kit/kit.js?v=3"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (() => {
@@ -277,18 +284,15 @@ footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin
 
   if (reduce) { document.documentElement.classList.add("still"); return; }
 
-  const lenis = new Lenis({ lerp: 0.1 });
+  const lenis = new Lenis({ lerp: 0.12 });
   const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
   $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
     const t = $(a.getAttribute("href")); if (t) { e.preventDefault(); lenis.scrollTo(t); }
   }));
 
-  // progress of a pinned section: 0 when it reaches the top, 1 when it lets go
-  const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
-
   /* hero: fit the word to the screen, then dive through the I */
-  const hero = $(".hero"), text = $("#wtext"), over = $(".hero .over"), shade = $(".hero .shade");
+  const hero = $(".hero"), text = $("#wtext"), over = $(".hero .over"), shade = $(".hero .shade"), mask = $(".hero svg.mask");
   const chrome = $$(".hero .top, .hero .bot");
   let origin = { x: 0, y: 0 }, maxS = 60;
   // measure the letters with an invisible HTML copy; SVG text metrics are unreliable inside a mask
@@ -297,90 +301,128 @@ footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin
   meas.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;white-space:nowrap;font-family:Archivo;font-weight:900;font-variation-settings:"wdth" 62;letter-spacing:-.02em;line-height:1';
   meas.innerHTML = [..."TRIFOCAL"].map(c => `<span>${c}</span>`).join("");
   document.body.appendChild(meas);
-  const fit = () => {
+  const fitWord = () => {
     meas.style.fontSize = "100px";
     const size = 100 * innerWidth * (innerWidth < 700 ? 0.86 : 0.9) / meas.getBoundingClientRect().width;
+    if (!(size > 0 && isFinite(size))) return;            // not laid out yet (hidden tab)
     meas.style.fontSize = size + "px";
     text.setAttribute("font-size", size);
     const whole = meas.getBoundingClientRect(), i = meas.children[2].getBoundingClientRect();
     const left = (innerWidth - whole.width) / 2;
-    origin = { x: left + (i.left - whole.left) + size * 0.092,   // the middle of the I stem
-                y: innerHeight / 2 - size * 0.03 };
-    const stem = size * 0.12;                        // the I stem is about an eighth of the font size
+    origin = { x: left + (i.left - whole.left) + size * 0.092, y: innerHeight / 2 - size * 0.03 };
+    const stem = size * 0.12;
     maxS = Math.min(28, Math.max(innerWidth / stem, innerHeight / (size * 0.6)));
   };
-  document.fonts.ready.then(fit); fit();
-  addEventListener("resize", fit);
 
-  /* manifesto */
-  const words = $$(".manifesto .w");
-
-  /* work columns */
+  const words = $$(".manifesto .w"), wordOn = words.map(() => false);
   const work = $(".work"), cols = $$(".col");
-
-  /* stacking cards */
-  const cards = $$(".card");
-
-  const screen = $(".screen");
-  /* feed */
+  const deckwrap = $(".deckwrap"), cards = $$(".deck .card"), dims = cards.map(c => $(".dim", c));
+  const screen = $(".screen"), sites = $(".sites");
   const feed = $(".feed"), track = $(".track"), bar = $(".feed .bar i");
-
-  /* clients */
   const clients = $(".clients"), lines = $$(".line");
 
-  const frame = () => {
-    const vh = innerHeight;
-    // hero
-    const p = prog(hero);
-    const z = ease(clamp(p / 0.62));
-    const s = Math.pow(maxS, z);
-    const cx = origin.x + (innerWidth / 2 - origin.x) * z;   // slide the I to the middle as we dive
-    text.setAttribute("transform", `translate(${cx} ${origin.y}) scale(${s}) translate(${-origin.x} ${-origin.y})`);
-    const m = $(".hero svg.mask");                      // the cream dissolves as we pass through the letter
-    m.style.opacity = 1 - clamp((z - 0.55) / 0.35);
-    m.style.visibility = z > 0.9 ? "hidden" : "";
-    chrome.forEach(c => c.style.opacity = 1 - clamp(p / 0.12));
-    const o = clamp((p - 0.6) / 0.25);
-    over.style.opacity = o; over.style.transform = `translateY(${(1 - o) * 40}px)`;
-    shade.style.opacity = o;
+  // every position the frame needs, read once (and again on resize), so frames never force a layout
+  const L = {};
+  const abs = el => { const r = el.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height }; };
+  const measure = () => {
+    fitWord();
+    L.vh = innerHeight; L.vw = innerWidth;
+    L.hero = abs(hero); L.work = abs(work); L.deck = abs(deckwrap); L.sites = abs(sites); L.feed = abs(feed); L.clients = abs(clients);
+    L.words = words.map(w => w.getBoundingClientRect().top + scrollY);
+    L.dist = track.scrollWidth - innerWidth;
+    L.dirty = true;
+  };
+  measure();
+  document.fonts.ready.then(measure);
+  addEventListener("load", measure);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(measure, 120); });
+  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 120); }).observe(document.body);
 
-    // manifesto: light words above 70% of the screen
-    for (const w of words) w.classList.toggle("on", w.getBoundingClientRect().top < vh * 0.72);
+  const pin = (b, y) => clamp((y - b.top) / (b.h - L.vh));      // 0 when a pinned section reaches the top, 1 when it lets go
+  const seen = (b, y) => b.top < y + L.vh && b.top + b.h > y;
+  const smooth = t => t * t * (3 - 2 * t);
+  const cardState = cards.map(() => "");
+  let lastY = -1;
+
+  const frame = () => {
+    requestAnimationFrame(frame);
+    const y = scrollY;
+    if (y === lastY && !L.dirty) return;                       // nothing moved: do nothing
+    lastY = y; L.dirty = false;
+    const vh = L.vh;
+
+    // hero
+    if (y < L.hero.top + L.hero.h) {
+      const p = pin(L.hero, y);
+      const z = ease(clamp(p / 0.62));
+      const s = Math.pow(maxS, z);
+      const cx = origin.x + (L.vw / 2 - origin.x) * z;
+      text.setAttribute("transform", `translate(${cx} ${origin.y}) scale(${s}) translate(${-origin.x} ${-origin.y})`);
+      mask.style.opacity = 1 - clamp((z - 0.55) / 0.35);
+      mask.style.visibility = z > 0.9 ? "hidden" : "";
+      chrome.forEach(c => c.style.opacity = 1 - clamp(p / 0.12));
+      const o = clamp((p - 0.6) / 0.25);
+      over.style.opacity = o; over.style.transform = `translateY(${(1 - o) * 40}px)`;
+      shade.style.opacity = o;
+    }
+
+    // manifesto: light words above 72% of the screen
+    for (let i = 0; i < words.length; i++) {
+      const on = L.words[i] < y + vh * 0.72;
+      if (on !== wordOn[i]) { wordOn[i] = on; words[i].classList.toggle("on", on); }
+    }
 
     // work columns drift
-    const wr = work.getBoundingClientRect();
-    if (wr.bottom > 0 && wr.top < vh) {
-      const t = (vh - wr.top) / (vh + wr.height) - 0.5;
-      cols.forEach(c => c.style.transform = `translate3d(0,${t * +c.dataset.speed * wr.height}px,0)`);
+    if (seen(L.work, y)) {
+      const t = (y + vh - L.work.top) / (vh + L.work.h) - 0.5;
+      cols.forEach(c => c.style.transform = `translate3d(0,${(t * +c.dataset.speed * L.work.h).toFixed(1)}px,0)`);
     }
 
-    // cards: each one shrinks and darkens as the next one covers it
-    cards.forEach((c, i) => {
-      const next = cards[i + 1];
-      if (!next) return;
-      const top = parseFloat(getComputedStyle(c).top);
-      const cover = clamp((c.offsetHeight - (next.getBoundingClientRect().top - top)) / c.offsetHeight);
-      c.style.transform = `scale(${1 - cover * 0.06})`;
-      c.querySelector(".dim").style.opacity = cover * 0.45;
-    });
+    // departments: one card per step. It holds, then the next slides up over it while the one beneath sinks back.
+    if (seen(L.deck, y)) {
+      const n = cards.length;
+      const raw = pin(L.deck, y) * (n - 1 + 0.5) - 0.25;
+      const seg = Math.floor(raw), f = raw - seg;
+      const p = clamp(seg + smooth(clamp((f - 0.15) / 0.7)), 0, n - 1);
+      cards.forEach((c, i) => {
+        const d = i - p;
+        let tf, vis = true, dim = 0;
+        if (d >= 1) { vis = false; tf = `translate3d(0,${vh}px,0)`; }
+        else if (d > 0) tf = `translate3d(0,${(d * vh).toFixed(1)}px,0)`;
+        else {
+          const depth = -d;
+          vis = depth < 2.5;
+          tf = `translate3d(0,${(-depth * 20).toFixed(1)}px,0) scale(${(1 - depth * 0.05).toFixed(4)})`;
+          dim = Math.min(depth, 1) * 0.5;
+        }
+        const key = tf + vis + dim.toFixed(3);
+        if (key === cardState[i]) return;
+        cardState[i] = key;
+        c.style.transform = tf;
+        c.style.visibility = vis ? "visible" : "hidden";
+        dims[i].style.opacity = dim.toFixed(3);
+        c.toggleAttribute("data-idle", !(d > -0.6 && d < 1));      // only the card in front runs its demo
+      });
+    }
 
     // websites: the screen stands up as it enters
-    const sr = screen.getBoundingClientRect();
-    if (sr.top < vh && sr.bottom > 0) { const t = clamp((vh - sr.top) / (vh * .8)); screen.style.transform = `rotateX(${(1 - ease(t)) * 28}deg) scale(${.9 + .1 * ease(t)})`; }
+    if (seen(L.sites, y)) {
+      const t = ease(clamp((y + vh - L.sites.top - vh * 0.1) / (vh * 0.8)));
+      screen.style.transform = `rotateX(${((1 - t) * 28).toFixed(2)}deg) scale(${(0.9 + 0.1 * t).toFixed(4)})`;
+    }
 
     // feed: vertical scroll drives the strip sideways
-    const fp = prog(feed);
-    const dist = track.scrollWidth - innerWidth;
-    track.style.transform = `translate3d(${-fp * dist}px,0,0)`;
-    bar.style.transform = `scaleX(${fp})`;
+    if (seen(L.feed, y)) {
+      const fp = pin(L.feed, y);
+      track.style.transform = `translate3d(${(-fp * L.dist).toFixed(1)}px,0,0)`;
+      bar.style.transform = `scaleX(${fp.toFixed(4)})`;
+    }
 
     // clients
-    const cr = clients.getBoundingClientRect();
-    if (cr.bottom > 0 && cr.top < vh) {
-      const t = (vh - cr.top) / (vh + cr.height);
-      lines.forEach(l => l.style.transform = `translate3d(${(+l.dataset.dir > 0 ? -40 + t * 30 : -t * 30)}%,0,0)`);
+    if (seen(L.clients, y)) {
+      const t = (y + vh - L.clients.top) / (vh + L.clients.h);
+      lines.forEach(l => l.style.transform = `translate3d(${(+l.dataset.dir > 0 ? -40 + t * 30 : -t * 30).toFixed(2)}%,0,0)`);
     }
-    requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
 })();
