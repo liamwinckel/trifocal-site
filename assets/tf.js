@@ -128,15 +128,24 @@
 
   /* ---- Forms: open the visitor's email app with their answers (no form service yet) ---- */
   document.querySelectorAll("form[data-mailto]").forEach(form => {
+    const status = form.querySelector("[role=status]"), fallback = status && status.innerHTML;
+    form.querySelectorAll("[required]").forEach(el => el.addEventListener("input", () => el.removeAttribute("aria-invalid")));
     form.addEventListener("submit", e => {
       e.preventDefault();
+      // the browser's own checks are off (novalidate), so check required fields and the email address here
+      const bad = [...form.querySelectorAll("[required]")].filter(el => !el.value.trim() || !el.checkValidity());
+      form.querySelectorAll("[required]").forEach(el => el.toggleAttribute("aria-invalid", bad.includes(el)));
+      if (bad.length) {
+        bad[0].focus();
+        if (status) status.innerHTML = (bad[0].type === "email" && bad[0].value.trim() ? "Please check your email address. " : "Please fill in the highlighted fields. ") + fallback;
+        return;
+      }
       const data = new FormData(form);
       const lines = [];
       for (const [k, v] of data.entries()) if (String(v).trim()) lines.push(`${k}: ${v}`);
       const subject = `${form.dataset.subject || "Website enquiry"}${data.get("Name") ? " from " + data.get("Name") : ""}`;
       location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n\n"))}`;
-      const s = form.querySelector("[role=status]");
-      if (s) s.textContent = "Your email app should open with your message filled in. Press send there to reach us.";
+      if (status) status.innerHTML = "Your email app should open with your message filled in. Press send there to reach us. " + fallback;
     });
   });
 })();

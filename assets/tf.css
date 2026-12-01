@@ -329,6 +329,7 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
   font: 400 16px/1.4 var(--f-text); color: var(--ink); background: #fbfaf7; border: 1px solid rgba(22,20,18,.22); border-radius: 8px; padding: 13px 14px; min-height: 50px; width: 100%;
 }
 .field textarea { min-height: 150px; resize: vertical; }
+.field [aria-invalid] { border-color: var(--rec); box-shadow: 0 0 0 1px var(--rec); }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--rec); outline-offset: 1px; border-color: transparent; }
 .checks { display: flex; flex-wrap: wrap; gap: 10px; }
 .checks label { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(22,20,18,.22); border-radius: 999px; padding: 10px 16px; font-weight: 400; cursor: pointer; min-height: 44px; }
