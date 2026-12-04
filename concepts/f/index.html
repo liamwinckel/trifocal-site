@@ -228,7 +228,7 @@ main{position:relative;z-index:2}
     const col = document.createElement("div"); col.className = "colm";
     list.forEach((key, k) => {
       const t = document.createElement("div"); t.className = "tile"; t.dataset.r = ROWS[k];
-      if (key === "HERO") t.innerHTML = `<video src="${M}reel-wide.mp4" poster="${M}reel-wide.jpg" muted loop playsinline autoplay></video>`;
+      if (key === "HERO") t.innerHTML = `<video src="${M}reel-wide.mp4?v=2" poster="${M}reel-wide.jpg?v=2" muted loop playsinline autoplay></video>`;
       else if (key === "CTA") t.classList.add("cta");
       else if (key.startsWith("w:")) { const [, cl, w] = key.split(":"); t.classList.add("word", cl); t.textContent = w; }
       else if (key.startsWith("v:")) t.innerHTML = `<video src="${M}${key.slice(2)}-preview.mp4" poster="${M}${key.slice(2)}.jpg" muted loop playsinline preload="none"></video>`;

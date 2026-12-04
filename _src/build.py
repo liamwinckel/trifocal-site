@@ -144,7 +144,7 @@ GROUPS = [("V1", "Make", "We shoot, edit and design."),
 
 
 # ---------------------------------------------------------------- shell
-def head(title, desc, path, image="/assets/media/reel-wide.jpg", extra="", body=""):
+def head(title, desc, path, image="/assets/media/reel-wide.jpg?v=2", extra="", body=""):
     return f'''<!DOCTYPE html>
 <html lang="en-CA">
 <head>
@@ -267,7 +267,7 @@ def home():
 
     w = ""
     # 0 intro
-    w += el(0, 0, 2, -1000, '<div class="shot" style="width:min(2200px,170vw);aspect-ratio:16/9;opacity:.42;border-radius:28px"><video src="/assets/media/reel-wide.mp4" poster="/assets/media/reel-wide.jpg" muted loop playsinline aria-hidden="true"></video></div>', "backdrop")
+    w += el(0, 0, 2, -1000, '<div class="shot" style="width:min(2200px,170vw);aspect-ratio:16/9;opacity:.42;border-radius:28px"><video src="/assets/media/reel-wide.mp4?v=2" poster="/assets/media/reel-wide.jpg?v=2" muted loop playsinline aria-hidden="true"></video></div>', "backdrop")
     w += el(0, 0, 0, 0, '<span class="mono kick">Trifocal Media · Ottawa · since 2018</span><h1 class="disp">Your whole marketing department.</h1>'
             '<p class="lead">Video, design, social, ads, websites and automation from one team, for businesses across North America. Scroll to fly through the house.</p>', "txt")
     # 1 make
@@ -294,7 +294,7 @@ def home():
     w += el(3, 24, 19, -420, '<div class="ad"><div class="hd"><i style="background:#2f6f5e"></i><div>Your business<small>Sponsored</small></div></div><div class="im"><img src="/assets/media/realty-team.jpg" alt=""></div><div class="ft">Your offer, in front of buyers<b>Book now</b></div></div>')
     # 4 build
     w += el(4, 0, -32, 0, '<span class="mono kick">04 · Websites</span><h2 class="disp">We <em>build</em> it.</h2>', "txt")
-    w += el(4, 0, 8, -300, '<div class="browser"><div class="bar"><i></i><i></i><i></i><span>trifocalmedia.com</span></div><div class="vp"><video src="/assets/media/reel-wide.mp4" poster="/assets/media/reel-wide.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div class="h">Built, hosted and kept running.</div></div></div>')
+    w += el(4, 0, 8, -300, '<div class="browser"><div class="bar"><i></i><i></i><i></i><span>trifocalmedia.com</span></div><div class="vp"><video src="/assets/media/reel-wide.mp4?v=2" poster="/assets/media/reel-wide.jpg?v=2" muted loop playsinline preload="none" aria-hidden="true"></video><div class="h">Built, hosted and kept running.</div></div></div>')
     w += el(4, -38, 24, -600, chip("Hosting", "We host it and keep it fast. You bring the domain."))
     w += el(4, 38, -10, -700, '<div class="chip"><span class="mono">AI assistant</span>Answers questions and collects leads while you’re busy. <a class="link" href="/development/">Websites</a></div>')
     # 5 automate
